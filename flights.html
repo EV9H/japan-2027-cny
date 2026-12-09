@@ -13,21 +13,35 @@
     .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; }
     .opt { background:#fff; border:1.5px solid var(--border); border-radius:18px; padding:16px 18px; text-align:left; cursor:pointer; transition:all .15s; position:relative; width:100%; }
     .opt:hover { border-color:var(--fuji); box-shadow:0 8px 22px rgba(36,59,85,.10); transform:translateY(-1px); }
-    .opt.on { border-color:var(--fuji); background:#F1F5FA; box-shadow:0 0 0 3px rgba(36,59,85,.12); }
+    .opt.on { border-color:var(--fuji); background:#F1F5FA; box-shadow:0 0 0 3px rgba(36,59,85,.14); }
     .opt.mixed { background:#F6F3EE; }
     .opt.mixed .price { color:#9A9387; }
-    .check { display:none; position:absolute; top:12px; right:12px; width:22px; height:22px; border-radius:99px; background:var(--fuji); color:#fff; font-size:13px; align-items:center; justify-content:center; }
+    .check { display:none; position:absolute; top:12px; right:12px; width:24px; height:24px; border-radius:99px; background:var(--fuji); color:#fff; font-size:13px; align-items:center; justify-content:center; }
     .opt.on .check { display:flex; }
-    .chip { display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:99px; }
+    .chip { display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:99px; white-space:nowrap; }
     .chip-g { background:#E7F0EA; color:var(--matcha); }
     .chip-r { background:#FBEBE6; color:var(--verm); }
     .chip-b { background:#E8EEF5; color:var(--fuji); }
     .chip-n { background:var(--soft); color:var(--muted); }
-    .step { width:30px; height:30px; border-radius:99px; background:var(--fuji); color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+    .step { width:32px; height:32px; border-radius:99px; background:var(--fuji); color:#fff; font-weight:700; display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+    .strip { display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:3px; }
+    .d { border-radius:8px; padding:6px 0 5px; text-align:center; line-height:1.15; }
+    .d .n { font-size:13px; font-weight:700; }
+    .d .w { font-size:10px; opacity:.75; }
+    .d .l { font-size:10px; font-weight:600; margin-top:2px; white-space:nowrap; }
+    .d-fly { background:var(--fuji); color:#fff; }
+    .d-jp  { background:#DCE6F2; color:var(--fuji); }
+    .d-home{ background:#E7F0EA; color:var(--matcha); }
+    .d-work{ background:#FBEBE6; color:var(--verm); }
+    .dark .d-jp { background:rgba(255,255,255,.16); color:#fff; }
+    .dark .d-fly { background:var(--gold); color:var(--fuji-d); }
+    .dark .d-home { background:rgba(63,98,81,.75); color:#fff; }
+    .dark .d-work { background:rgba(200,75,49,.8); color:#fff; }
+    @media (max-width: 420px) { .d .l { font-size:9px; } .d .n { font-size:12px; } }
     .fade-in { animation:fi .25s ease-out; }
     @keyframes fi { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
     table.mx { border-collapse:separate; border-spacing:0; width:100%; font-size:13px; }
-    table.mx th, table.mx td { padding:10px 8px; text-align:center; border-bottom:1px solid var(--border); }
+    table.mx th, table.mx td { padding:9px 8px; text-align:center; border-bottom:1px solid var(--border); }
     table.mx th { font-weight:600; background:var(--soft); }
     table.mx td.best { background:#EEF5F0; color:var(--matcha); font-weight:700; }
     table.mx td.mix { color:#A59F93; }
@@ -53,69 +67,74 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
 
     <!-- HERO -->
     <section class="relative rounded-3xl overflow-hidden bg-[#1C2D42] text-white shadow-lg">
       <img src="images/tokyo_winter.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" />
       <div class="absolute inset-0 bg-gradient-to-r from-[#1C2D42] via-[#1C2D42]/85 to-[#1C2D42]/30"></div>
       <div class="relative z-10 p-6 sm:p-10 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
-          <span>开口票 · 东京进 · 大阪关西出</span><span class="opacity-40">|</span><span>2 成人 · 含税 RMB</span>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs">
+          <span>开口票：东京进，大阪关西出</span><span class="opacity-40">|</span><span>2 成人 · 每人含税 RMB</span>
         </div>
         <h1 class="serif text-3xl sm:text-4xl font-bold leading-tight tracking-tight">
-          选机票，只需两步<br/><span class="text-[#FCD34D]">先选去程，再选回程</span>
+          订机票，三步定下来<br/><span class="text-[#FCD34D]">哪天回 → 怎么去 → 坐哪班回</span>
         </h1>
         <div class="grid grid-cols-3 gap-2.5 max-w-xl">
           <div class="rounded-xl bg-white/10 border border-white/15 p-3">
-            <div class="text-[11px] text-white/70">最划算</div>
+            <div class="text-[11px] text-white/70">2/12 回 · 最低</div>
             <div class="text-lg sm:text-xl font-bold mt-0.5">¥7,177<span class="text-[10px] font-normal"> /人</span></div>
           </div>
           <div class="rounded-xl bg-white/10 border border-white/15 p-3">
-            <div class="text-[11px] text-white/70">最便宜</div>
-            <div class="text-lg sm:text-xl font-bold mt-0.5">¥5,919<span class="text-[10px] font-normal"> /人</span></div>
+            <div class="text-[11px] text-white/70">2/13 回 · 最低</div>
+            <div class="text-lg sm:text-xl font-bold mt-0.5">¥6,799<span class="text-[10px] font-normal"> /人</span></div>
           </div>
           <div class="rounded-xl bg-[#C84B31]/85 border border-white/20 p-3">
             <div class="text-[11px] text-white/90">余票</div>
-            <div class="text-sm font-bold mt-1">吉祥仅剩 2–3 张</div>
+            <div class="text-sm font-bold mt-1">吉祥只剩 2–3 张</div>
           </div>
         </div>
-        <p class="text-xs text-white/70">携程 2026-12-09 16:15 实查 · 未下单 · 价格随时变动</p>
+        <p class="text-xs text-white/70">以上都是「早班去 + 吉祥夜班回」· 携程 2026-12-09 实查 · 未下单 · 价格随时变动</p>
       </div>
     </section>
 
-    <!-- QUICK PICKS -->
-    <section class="space-y-4">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-widest text-[#C84B31]">懒人快选</span>
-        <h2 class="serif text-2xl font-bold mt-1">3 个推荐，一键带入</h2>
-      </div>
-      <div id="picks" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-    </section>
-
-    <!-- STEP 1 -->
+    <!-- STEP 1: WHICH DAY -->
     <section class="space-y-4">
       <div class="flex items-center gap-3"><span class="step">1</span>
-        <div><h2 class="serif text-xl sm:text-2xl font-bold">去程 · 2/5（周五）浦东 → 东京</h2><div class="text-xs text-[#6B655B]">想第一天下午逛涉谷，选早班</div></div></div>
+        <div><h2 class="serif text-xl sm:text-2xl font-bold">先决定：哪天回国？</h2>
+        <div class="text-xs sm:text-sm text-[#6B655B]">核心区别：回来先歇一天，还是在日本多玩一天。卡片里的价格按「最后一天玩到傍晚再走」计算</div></div></div>
+      <div id="days" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- STEP 2: OUTBOUND -->
+    <section class="space-y-4">
+      <div class="flex items-center gap-3"><span class="step">2</span>
+        <div><h2 class="serif text-xl sm:text-2xl font-bold">去程 · 2/5（周五）浦东 → 东京</h2>
+        <div class="text-xs sm:text-sm text-[#6B655B]">2/5 是工作日：坐早班要请 1 天假，但下午就能逛涉谷</div></div></div>
       <div id="go" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- STEP 2 -->
+    <!-- STEP 3: RETURN FLIGHT -->
     <section class="space-y-4">
-      <div class="flex items-center gap-3"><span class="step">2</span>
-        <div><h2 class="serif text-xl sm:text-2xl font-bold">回程 · 2/12（周五）关西 → 上海</h2><div class="text-xs text-[#6B655B]">价格是「搭配你选的去程」后的每人价，自动更新</div></div></div>
+      <div class="flex items-center gap-3"><span class="step">3</span>
+        <div><h2 class="serif text-xl sm:text-2xl font-bold" id="back-title">回程</h2>
+        <div class="text-xs sm:text-sm text-[#6B655B]">价格是「搭配你选的去程」后的每人价。越晚的航班，最后一天玩得越久</div></div></div>
       <div id="back" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <button id="toggle-mix" class="text-xs text-[#6B655B] underline underline-offset-2 cursor-pointer"></button>
     </section>
 
     <!-- RESULT -->
     <section id="result" class="scroll-mt-20"></section>
 
     <!-- MATRIX -->
-    <section class="space-y-3">
-      <details class="card p-5 group">
-        <summary class="cursor-pointer font-bold text-[#243B55] flex items-center justify-between">📊 想看全部 12 种组合？展开价格总表<span class="text-xs font-normal text-[#6B655B]">每人含税 RMB</span></summary>
-        <div class="overflow-x-auto mt-4"><table class="mx min-w-[520px]" id="matrix"></table></div>
-        <p class="text-xs text-[#6B655B] mt-3">绿色 = 该去程下最便宜的同航司系组合；灰色 = 跨航司混搭，不建议。</p>
+    <section>
+      <details class="card p-5">
+        <summary class="cursor-pointer font-bold text-[#243B55]">📊 全部组合价格总表（每人含税 RMB）</summary>
+        <div class="space-y-5 mt-4">
+          <div><div class="text-sm font-bold mb-2">2/12（周五）回</div><div class="overflow-x-auto"><table class="mx min-w-[520px]" id="mx12"></table></div></div>
+          <div><div class="text-sm font-bold mb-2">2/13（周六）回</div><div class="overflow-x-auto"><table class="mx min-w-[520px]" id="mx13"></table></div></div>
+          <p class="text-xs text-[#6B655B]">绿色是每行最便宜的同航司系组合；灰色是跨航司混搭（东航去、吉祥回，或反过来），贵很多，不建议。</p>
+        </div>
       </details>
     </section>
 
@@ -123,8 +142,8 @@
     <section class="card p-5 sm:p-6 space-y-3">
       <h3 class="serif text-lg font-bold text-[#243B55]">下单前自己再核一遍（约 2 分钟）</h3>
       <ol class="text-sm text-[#4A463F] space-y-2 list-decimal pl-5 leading-relaxed">
-        <li>打开 <a class="underline text-[#243B55] font-medium" href="https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-12&cabin=y_s&adult=2&child=0&infant=0" target="_blank" rel="noopener">携程多程搜索（2 成人）</a>：第一程选去程，第二程选回程，核对右侧「多程含税价」。</li>
-        <li>回程列表很长（约 30 班），要<strong>一直往下滚</strong>才会出现 19:00、22:10 的晚班。</li>
+        <li>点上面结果卡里的「去携程核价」，第一程选去程，第二程选回程，看右侧「多程含税价」。</li>
+        <li>回程列表很长（约 30 班），要<strong>一直往下滚</strong>才看得到晚上的航班。</li>
         <li>付款前确认托运行李额和退改规则，付款后保存订单号。</li>
       </ol>
     </section>
@@ -135,143 +154,193 @@
   </main>
 
 <script>
+const HOTEL_NIGHT = 1050; // 一晚京都酒店（¥949–1,172 取中），两人一间
 const GO = [
-  { id:'HO',  fam:'HO', air:'吉祥航空', no:'HO1379', dep:'08:25', arr:'12:00', ap:'浦东T2 → 成田T2', tag:'早班', note:'波音787 宽体 · 约 14:30 到涉谷', chips:[['剩 3 张','r']] },
-  { id:'MUe', fam:'MU', air:'东方航空', no:'MU523',  dep:'09:10', arr:'12:50', ap:'浦东T1 → 成田T2', tag:'早班', note:'空客350 宽体 · 约 15:00 到涉谷', chips:[['余票足','g']] },
-  { id:'MUl', fam:'MU', air:'东方航空', no:'MU575',  dep:'17:25', arr:'20:50', ap:'浦东T1 → 羽田T3', tag:'晚班', note:'波音777 · 不用请假 · 当晚入住', chips:[['余票足','g']] }
+  { id:'HO',  fam:'HO', air:'吉祥航空', no:'HO1379', dep:'08:25', arr:'12:00', ap:'浦东T2 → 成田T2', early:true,  tag:'早班 · 要请假', chips:[['剩 3 张','r']], note:'波音787 宽体机，约 14:30 到涉谷' },
+  { id:'MUe', fam:'MU', air:'东方航空', no:'MU523',  dep:'09:10', arr:'12:50', ap:'浦东T1 → 成田T2', early:true,  tag:'早班 · 要请假', chips:[['余票足','g']], note:'空客350 宽体机，约 15:00 到涉谷' },
+  { id:'MUl', fam:'MU', air:'东方航空', no:'MU575',  dep:'17:25', arr:'20:50', ap:'浦东T1 → 羽田T3', early:false, tag:'晚班 · 不请假', chips:[['余票足','g']], note:'下班后飞，到酒店约 22:00，第一天不逛街' }
 ];
-const BACK = [
-  { id:'730',  fam:'MU', air:'东方航空', no:'MU730',  dep:'09:20', arr:'11:00', ap:'关西T1 → 浦东T1', tag:'早班', eve:false, note:'06:50 前到机场，2/12 需住机场附近' },
-  { id:'226',  fam:'MU', air:'东方航空', no:'MU226',  dep:'13:10', arr:'15:10', ap:'关西T1 → 浦东T1', tag:'午班', eve:false, note:'2/12 仍住京都，2/13 早上赶 HARUKA' },
-  { id:'822',  fam:'MU', air:'上海航空', no:'FM822',  dep:'19:00', arr:'20:25', ap:'关西T1 → 浦东',   tag:'晚班', eve:true,  note:'2/12 玩一整天，省一晚京都酒店' },
-  { id:'1338', fam:'HO', air:'吉祥航空', no:'HO1338', dep:'22:10', arr:'23:40', ap:'关西T1 → 浦东T2', tag:'夜班', eve:true,  note:'玩到最后，省一晚酒店 · 剩 2 张' }
-];
-// 每人含税价（携程多程页）
-const PRICE = {
-  HO:  { '730':7306, '226':7846, '822':8776, '1338':7177 },
-  MUe: { '730':6397, '226':7066, '822':7640, '1338':11143 },
-  MUl: { '730':5919, '226':6588, '822':7162, '1338':10393 }
+// 回程：p = 搭配各去程后的每人含税价（携程多程页 12/9 实查）
+const RET = {
+  12: [
+    { id:'730',  fam:'MU', air:'东方航空', no:'MU730',  dep:'09:20', arr:'11:00', slot:'早班', play:'前一晚住机场附近，当天不能玩', p:{ HO:7306, MUe:6397, MUl:5919 } },
+    { id:'226',  fam:'MU', air:'东方航空', no:'MU226',  dep:'13:10', arr:'15:10', slot:'午班', play:'上午 09:30 前离开京都，当天基本不能玩', p:{ HO:7846, MUe:7066, MUl:6588 } },
+    { id:'1506', fam:'HO', air:'吉祥航空', no:'HO1506', dep:'13:45', arr:'15:15', slot:'午班', play:'上午 10:00 前离开京都，当天基本不能玩', p:{ HO:6799, MUe:9933, MUl:9183 } },
+    { id:'822',  fam:'MU', air:'上海航空', no:'FM822',  dep:'19:00', arr:'20:25', slot:'晚班', play:'京都玩到约 15:30 再去机场', p:{ HO:8776, MUe:7640, MUl:7162 } },
+    { id:'1338', fam:'HO', air:'吉祥航空', no:'HO1338', dep:'22:10', arr:'23:40', slot:'夜班', play:'京都玩到约 18:30 再去机场', p:{ HO:7177, MUe:11143, MUl:10393 } }
+  ],
+  13: [
+    { id:'730',  fam:'MU', air:'东方航空', no:'MU730',  dep:'09:20', arr:'10:55', slot:'早班', play:'前一晚住机场附近，当天不能玩', p:{ HO:7306, MUe:6397, MUl:5919 } },
+    { id:'226',  fam:'MU', air:'东方航空', no:'MU226',  dep:'13:10', arr:'15:10', slot:'午班', play:'上午 09:30 前离开京都，当天基本不能玩', p:{ HO:7846, MUe:7066, MUl:6588 } },
+    { id:'1506', fam:'HO', air:'吉祥航空', no:'HO1506', dep:'13:45', arr:'15:15', slot:'午班', play:'上午 10:00 前离开京都，当天基本不能玩', p:{ HO:7177, MUe:10936, MUl:10186 } },
+    { id:'822',  fam:'MU', air:'上海航空', no:'FM822',  dep:'19:00', arr:'20:25', slot:'晚班', play:'京都玩到约 15:30 再去机场', p:{ HO:10646, MUe:8233, MUl:7755 } },
+    { id:'1338', fam:'HO', air:'吉祥航空', no:'HO1338', dep:'21:55', arr:'23:25', slot:'夜班', play:'京都玩到约 18:00 再去机场', p:{ HO:6799, MUe:9760, MUl:9010 } }
+  ]
 };
-const HOTEL_SAVE = 1050; // 省 2/12 京都一晚，¥949–1,172 取中
-const PICKS = [
-  { g:'HO',  b:'1338', badge:'⭐ 最划算', title:'早到涉谷 + 玩满最后一天', why:'吉祥宽体机去回，最便宜的早到晚走。余票紧，要抢。' },
-  { g:'MUe', b:'822',  badge:'🛡️ 最稳', title:'早到涉谷 + 晚班回', why:'同样早到晚走，余票足不用抢，两人多花约 ¥926。' },
-  { g:'MUl', b:'822',  badge:'💼 不请假', title:'晚班去 + 晚班回', why:'周五下班再飞，第一天没有涉谷时间，但最省事。' }
+const DAYS = [
+  { d:12, title:'2/12（周五）回', sub:'回来先在家歇一天', nights:7, jp:'日本 8 天 7 晚', after:'2/13 周六在家休息，2/14 周日上班',
+    best:{ g:'HO', b:'1338' }, pros:['回国后有一整天缓冲，不累着上班','少住一晚酒店'], cons:['在日本少玩一天'] },
+  { d:13, title:'2/13（周六）回', sub:'在日本多玩一天', nights:8, jp:'日本 9 天 8 晚', after:'到家第二天（2/14 周日）就上班',
+    best:{ g:'HO', b:'1338' }, pros:['京都多一整天','吉祥夜班机票反而便宜 ¥378/人'], cons:['多住一晚（约 ¥1,050）','夜班 23:25 才落地，第二天直接上班'] }
 ];
 const fmt = n => '¥' + n.toLocaleString('en-US');
-const mixed = (g, b) => g.fam !== b.fam;
-let selG = 'HO', selB = '1338';
+const WD = { 5:'五', 6:'六', 7:'日', 8:'一', 9:'二', 10:'三', 11:'四', 12:'五', 13:'六', 14:'日' };
 
+let selDay = 12, selG = 'HO', selB = '1338', showMix = false;
+
+const findB = (day, id) => RET[day].find(x => x.id === id);
+const goOf = id => GO.find(x => x.id === id);
+const mixed = (g, b) => g.fam !== b.fam;
+const bestFor = (day, gid) => { const g = goOf(gid); return RET[day].filter(b => !mixed(g, b)).sort((a, b) => a.p[gid] - b.p[gid])[0]; };
+const lateBest = (day, gid) => { const g = goOf(gid); return RET[day].filter(b => !mixed(g, b) && (b.slot === '晚班' || b.slot === '夜班')).sort((a, b) => a.p[gid] - b.p[gid])[0] || bestFor(day, gid); };
+const tripCost = (day, gid, bid) => findB(day, bid).p[gid] * 2 + DAYS.find(x => x.d === day).nights * HOTEL_NIGHT;
+
+function strip(day, early, dark) {
+  let h = `<div class="strip ${dark ? 'dark' : ''}">`;
+  for (let d = 5; d <= 14; d++) {
+    let cls, lab;
+    if (d === 5) { cls = 'd-fly'; lab = early ? '请假飞' : '下班飞'; }
+    else if (d < day) { cls = 'd-jp'; lab = '日本'; }
+    else if (d === day) { cls = 'd-fly'; lab = '回国'; }
+    else if (d === 14) { cls = 'd-work'; lab = '上班'; }
+    else { cls = 'd-home'; lab = '休息'; }
+    h += `<div class="d ${cls}"><div class="n">${d}</div><div class="w">${WD[d]}</div><div class="l">${lab}</div></div>`;
+  }
+  return h + '</div>';
+}
 const chip = ([t, c]) => `<span class="chip chip-${c}">${t}</span>`;
-function renderPicks() {
-  document.getElementById('picks').innerHTML = PICKS.map(p => {
-    const g = GO.find(x => x.id === p.g), b = BACK.find(x => x.id === p.b);
-    const on = selG === p.g && selB === p.b;
-    return `<button class="opt ${on ? 'on' : ''}" data-pick="${p.g}|${p.b}"><span class="check">✓</span>
-      <div class="text-xs font-bold text-[#243B55]">${p.badge}</div>
-      <div class="font-bold mt-1 text-[15px]">${p.title}</div>
-      <div class="serif text-3xl font-bold text-[#C84B31] mt-2">${fmt(PRICE[p.g][p.b])}<span class="text-sm font-normal text-[#6B655B]"> /人</span></div>
-      <div class="text-xs text-[#6B655B] mt-2 leading-relaxed">${g.no} ${g.dep} → ${b.no} ${b.dep}</div>
-      <div class="text-xs text-[#6B655B] mt-1 leading-relaxed">${p.why}</div></button>`;
+
+function renderDays() {
+  const g = goOf(selG);
+  document.getElementById('days').innerHTML = DAYS.map(D => {
+    const b = lateBest(D.d, selG), cost = tripCost(D.d, selG, b.id);
+    const other = DAYS.find(x => x.d !== D.d), ob = lateBest(other.d, selG), ocost = tripCost(other.d, selG, ob.id);
+    const diff = cost - ocost;
+    return `<button class="opt ${selDay === D.d ? 'on' : ''}" data-day="${D.d}"><span class="check">✓</span>
+      <div class="flex items-baseline justify-between gap-2 pr-8"><div class="serif text-2xl font-bold">${D.title}</div></div>
+      <div class="text-sm font-semibold text-[#243B55] mt-0.5">${D.sub} · ${D.jp}</div>
+      <div class="mt-3">${strip(D.d, g.early, false)}</div>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <div><div class="text-[11px] text-[#6B655B]">晚走最低（搭 ${g.no}）</div><div class="serif text-2xl font-bold text-[#C84B31]">${fmt(b.p[selG])}<span class="text-xs font-normal text-[#6B655B]"> /人</span></div><div class="text-[11px] text-[#6B655B]">${b.no} ${b.dep} 起飞</div></div>
+        <div><div class="text-[11px] text-[#6B655B]">两人机票 + ${D.nights} 晚住宿</div><div class="serif text-2xl font-bold">${fmt(cost)}</div><div class="text-[11px] ${diff > 0 ? 'text-[#C84B31]' : 'text-[#3F6251]'}">${diff === 0 ? '与另一天持平' : (diff > 0 ? '比另一天贵 ' : '比另一天省 ') + fmt(Math.abs(diff))}</div></div>
+      </div>
+      <div class="mt-3 text-xs leading-relaxed space-y-0.5">
+        ${D.pros.map(x => `<div class="text-[#3F6251]">✓ ${x}</div>`).join('')}
+        ${D.cons.map(x => `<div class="text-[#C84B31]">✕ ${x}</div>`).join('')}
+      </div></button>`;
   }).join('');
 }
 function renderGo() {
   document.getElementById('go').innerHTML = GO.map(g => {
-    const prices = BACK.map(b => PRICE[g.id][b.id]);
+    const b = lateBest(selDay, g.id);
     return `<button class="opt ${selG === g.id ? 'on' : ''}" data-go="${g.id}"><span class="check">✓</span>
-      <div class="flex items-center gap-2"><span class="chip chip-b">${g.tag}</span>${g.chips.map(chip).join('')}</div>
-      <div class="serif text-2xl font-bold mt-2.5 text-[#1C1B18]">${g.dep} <span class="text-[#6B655B] font-normal">→</span> ${g.arr}</div>
+      <div class="flex flex-wrap items-center gap-1.5 pr-8"><span class="chip chip-b">${g.tag}</span>${g.chips.map(chip).join('')}</div>
+      <div class="serif text-2xl font-bold mt-2.5">${g.dep} <span class="text-[#6B655B] font-normal">→</span> ${g.arr}</div>
       <div class="text-sm font-semibold mt-1">${g.air} ${g.no}</div>
       <div class="text-xs text-[#6B655B] mt-0.5">${g.ap}</div>
-      <div class="text-xs text-[#6B655B] mt-2">${g.note}</div></button>`;
+      <div class="text-xs text-[#6B655B] mt-2">${g.note}</div>
+      <div class="text-xs mt-2 pt-2 border-t border-[#E6DFD3]">2/${selDay} 晚走最低 <strong class="text-[#C84B31]">${fmt(b.p[g.id])}</strong>/人（${b.no}）</div></button>`;
   }).join('');
 }
 function renderBack() {
-  const g = GO.find(x => x.id === selG);
-  const same = BACK.filter(b => !mixed(g, b)).map(b => PRICE[g.id][b.id]);
-  const min = Math.min(...same);
-  document.getElementById('back').innerHTML = BACK.map(b => {
-    const p = PRICE[g.id][b.id], mx = mixed(g, b), cheapest = !mx && p === min;
+  const g = goOf(selG);
+  document.getElementById('back-title').textContent = `回程 · 2/${selDay}（周${WD[selDay]}）关西 → 上海`;
+  const list = RET[selDay].filter(b => showMix || !mixed(g, b));
+  const min = Math.min(...RET[selDay].filter(b => !mixed(g, b)).map(b => b.p[selG]));
+  document.getElementById('back').innerHTML = list.map(b => {
+    const p = b.p[selG], mx = mixed(g, b);
     const chips = [];
-    if (cheapest) chips.push(['本组最低', 'g']);
+    if (!mx && p === min) chips.push(['最便宜', 'g']);
     if (mx) chips.push(['跨航司混搭 · 贵', 'n']);
-    if (b.eve) chips.push(['省 1 晚酒店', 'b']);
     return `<button class="opt ${mx ? 'mixed' : ''} ${selB === b.id ? 'on' : ''}" data-back="${b.id}"><span class="check">✓</span>
-      <div class="flex flex-wrap items-center gap-1.5"><span class="chip chip-n">${b.tag}</span>${chips.map(chip).join('')}</div>
+      <div class="flex flex-wrap items-center gap-1.5 pr-8"><span class="chip chip-b">${b.slot}</span>${chips.map(chip).join('')}</div>
       <div class="flex items-end justify-between gap-3 mt-2.5">
         <div>
           <div class="serif text-2xl font-bold">${b.dep} <span class="text-[#6B655B] font-normal">→</span> ${b.arr}</div>
           <div class="text-sm font-semibold mt-1">${b.air} ${b.no}</div>
-          <div class="text-xs text-[#6B655B] mt-0.5">${b.ap}</div>
         </div>
         <div class="text-right price shrink-0"><div class="serif text-2xl font-bold text-[#C84B31]">${fmt(p)}</div><div class="text-[11px] text-[#6B655B]">每人 · 含去程</div></div>
       </div>
-      <div class="text-xs text-[#6B655B] mt-2">${b.note}</div></button>`;
+      <div class="text-xs text-[#4A463F] mt-2">🕒 2/${selDay} 当天：${b.play}</div></button>`;
   }).join('');
+  const nMix = RET[selDay].filter(b => mixed(g, b)).length;
+  document.getElementById('toggle-mix').textContent = showMix ? '隐藏跨航司混搭的航班' : `还有 ${nMix} 班是跨航司混搭（贵 ¥2,000–3,900/人），点这里显示`;
 }
 function renderResult() {
-  const g = GO.find(x => x.id === selG), b = BACK.find(x => x.id === selB);
-  const p = PRICE[g.id][b.id], two = p * 2, mx = mixed(g, b);
-  const net = b.eve ? two - HOTEL_SAVE : null;
+  const g = goOf(selG), b = findB(selDay, selB), D = DAYS.find(x => x.d === selDay);
+  const p = b.p[selG], two = p * 2, mx = mixed(g, b), total = two + D.nights * HOTEL_NIGHT;
+  const url = `https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-${selDay}&cabin=y_s&adult=2&child=0&infant=0`;
   document.getElementById('result').innerHTML = `
   <div class="relative rounded-3xl overflow-hidden bg-[#1C2D42] text-white shadow-lg fade-in">
-    <img src="images/kyoto_winter.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" />
-    <div class="absolute inset-0 bg-gradient-to-r from-[#1C2D42] via-[#1C2D42]/90 to-[#1C2D42]/50"></div>
+    <img src="images/kyoto_winter.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1C2D42] via-[#1C2D42]/92 to-[#1C2D42]/60"></div>
     <div class="relative z-10 p-6 sm:p-9 space-y-5">
-      <div class="text-xs font-semibold uppercase tracking-widest text-[#FCD34D]">你选的组合</div>
-      <div class="grid sm:grid-cols-2 gap-4">
+      <div class="text-xs font-semibold uppercase tracking-widest text-[#FCD34D]">你选的方案</div>
+      ${strip(selDay, g.early, true)}
+      <div class="grid sm:grid-cols-2 gap-3">
         <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
           <div class="text-[11px] text-white/70">去程 · 2/5 周五</div>
           <div class="serif text-2xl font-bold mt-1">${g.dep} → ${g.arr}</div>
-          <div class="text-sm mt-1">${g.air} ${g.no} · ${g.ap}</div>
+          <div class="text-sm mt-1">${g.air} ${g.no}</div>
+          <div class="text-xs text-white/70 mt-0.5">${g.ap}</div>
         </div>
         <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
-          <div class="text-[11px] text-white/70">回程 · 2/12 周五</div>
+          <div class="text-[11px] text-white/70">回程 · 2/${selDay} 周${WD[selDay]}</div>
           <div class="serif text-2xl font-bold mt-1">${b.dep} → ${b.arr}</div>
-          <div class="text-sm mt-1">${b.air} ${b.no} · ${b.ap}</div>
+          <div class="text-sm mt-1">${b.air} ${b.no}</div>
+          <div class="text-xs text-white/70 mt-0.5">关西T1 → 浦东</div>
         </div>
       </div>
-      <div class="flex flex-wrap items-end gap-x-8 gap-y-2">
+      <div class="flex flex-wrap items-end gap-x-10 gap-y-3">
         <div>
-          <div class="text-[11px] text-white/70">两人合计</div>
+          <div class="text-[11px] text-white/70">两人机票</div>
           <div class="serif text-4xl sm:text-5xl font-bold">${fmt(two)}</div>
           <div class="text-xs text-white/75 mt-0.5">${fmt(p)} / 人 · 含税</div>
         </div>
-        ${net ? `<div><div class="text-[11px] text-white/70">省 2/12 京都一晚后约</div><div class="serif text-2xl font-bold text-[#FCD34D]">${fmt(net)}</div></div>` : ''}
+        <div>
+          <div class="text-[11px] text-white/70">机票 + ${D.nights} 晚住宿（估）</div>
+          <div class="serif text-2xl font-bold text-[#FCD34D]">${fmt(total)}</div>
+        </div>
       </div>
-      ${mx ? '<div class="rounded-xl bg-[#C84B31]/80 px-4 py-2.5 text-sm">⚠️ 这是跨航司混搭，比同航司系多出 ¥3,000+/人，一般不建议。</div>' : ''}
+      ${mx ? '<div class="rounded-xl bg-[#C84B31]/85 px-4 py-2.5 text-sm">⚠️ 这是跨航司混搭，比同航司系贵很多，一般不建议。</div>' : ''}
       <ul class="text-sm text-white/85 space-y-1.5 leading-relaxed">
-        <li>🛬 ${g.note}</li>
-        <li>🛫 ${b.note}</li>
-        ${b.eve ? '<li>🏠 2/13 周六在家休整，2/14 调休上班。</li>' : ''}
-        ${selG === 'HO' || b.id === '1338' ? '<li>⏱ 吉祥这档余票只剩 2–3 张，想要请尽快核价。</li>' : ''}
+        <li>🛬 2/5：${g.note}</li>
+        <li>🛫 2/${selDay}：${b.play}</li>
+        <li>🏠 ${D.after}</li>
+        ${(g.fam === 'HO' || b.fam === 'HO') ? '<li>⏱ 吉祥这档余票只剩 2–3 张，选它要尽快核价下单</li>' : ''}
       </ul>
-      <a href="https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-12&cabin=y_s&adult=2&child=0&infant=0" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#1C2D42] font-semibold text-sm hover:bg-[#FAF8F5] transition">去携程核价 →</a>
+      <a href="${url}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#1C2D42] font-semibold text-sm hover:bg-[#FAF8F5] transition">去携程核价（2/5 去 · 2/${selDay} 回）→</a>
     </div>
   </div>`;
 }
-function renderMatrix() {
-  let h = '<thead><tr><th>去程 ↓ / 回程 →</th>' + BACK.map(b => `<th>${b.no}<br><span class="font-normal text-[11px] text-[#6B655B]">${b.dep} ${b.tag}</span></th>`).join('') + '</tr></thead><tbody>';
+function renderMatrix(day) {
+  let h = '<thead><tr><th style="text-align:left">去程 ↓ / 回程 →</th>' + RET[day].map(b => `<th>${b.no}<br><span class="font-normal text-[11px] text-[#6B655B]">${b.dep}</span></th>`).join('') + '</tr></thead><tbody>';
   GO.forEach(g => {
-    const min = Math.min(...BACK.filter(b => !mixed(g, b)).map(b => PRICE[g.id][b.id]));
-    h += `<tr><th style="text-align:left">${g.no}<br><span class="font-normal text-[11px] text-[#6B655B]">${g.dep} ${g.tag}</span></th>` + BACK.map(b => {
-      const p = PRICE[g.id][b.id], mx = mixed(g, b);
+    const min = Math.min(...RET[day].filter(b => !mixed(g, b)).map(b => b.p[g.id]));
+    h += `<tr><th style="text-align:left">${g.no}<br><span class="font-normal text-[11px] text-[#6B655B]">${g.dep}</span></th>` + RET[day].map(b => {
+      const p = b.p[g.id], mx = mixed(g, b);
       return `<td class="${mx ? 'mix' : p === min ? 'best' : ''}">${fmt(p)}</td>`;
     }).join('') + '</tr>';
   });
-  document.getElementById('matrix').innerHTML = h + '</tbody>';
+  document.getElementById('mx' + day).innerHTML = h + '</tbody>';
 }
-function renderAll() { renderPicks(); renderGo(); renderBack(); renderResult(); }
+function fixSel() {
+  const g = goOf(selG), cur = findB(selDay, selB);
+  if (!cur || (mixed(g, cur) && !showMix)) selB = lateBest(selDay, selG).id;
+}
+function renderAll() { fixSel(); renderDays(); renderGo(); renderBack(); renderResult(); }
+
 document.addEventListener('click', e => {
-  const k = e.target.closest('[data-pick],[data-go],[data-back]');
+  if (e.target.closest('#toggle-mix')) { showMix = !showMix; renderAll(); return; }
+  const k = e.target.closest('[data-day],[data-go],[data-back]');
   if (!k) return;
-  if (k.dataset.pick) { [selG, selB] = k.dataset.pick.split('|'); }
-  else if (k.dataset.go) selG = k.dataset.go;
+  if (k.dataset.day) { selDay = Number(k.dataset.day); selB = lateBest(selDay, selG).id; }
+  else if (k.dataset.go) { selG = k.dataset.go; selB = lateBest(selDay, selG).id; }
   else selB = k.dataset.back;
   renderAll();
-  if (k.dataset.pick || k.dataset.back) document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'center' });
+  if (k.dataset.back) document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'start' });
 });
-renderMatrix(); renderAll();
+renderMatrix(12); renderMatrix(13); renderAll();
 </script>
 </body>
 </html>
