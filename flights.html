@@ -10,46 +10,30 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --paper:#FFF9F0; --dot:#F1E4D0; --ink:#3B3530; --muted:#9A8F83; --line:#F0E6D8;
-      --coral:#FF7A59; --peach:#FFE9DE; --mint:#DDF3E8; --mint-ink:#2F8A63; --sun:#FFE07A;
-      --ho:#F4A524; --ho-bg:#FFF2D9; --mu:#3D8BFD; --mu-bg:#E3EEFF;
+      --paper:#FFF9F0; --dot:#F1E4D0; --ink:#3B3530; --ink2:#6E645A; --muted:#A99D90; --line:#F0E6D8;
+      --coral:#FF7A59; --red:#D64545; --ho:#F4A524; --mu:#3D8BFD;
     }
     html { font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif; }
     body { background:var(--paper); background-image:radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size:20px 20px; color:var(--ink); -webkit-font-smoothing:antialiased; }
     .cute { font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; letter-spacing:.02em; }
     .num { font-family:"Fredoka","Noto Sans SC",sans-serif; }
 
-    .pill { font-size:14px; font-weight:500; padding:8px 16px; border-radius:999px; background:#fff; border:2px solid var(--line); cursor:pointer; transition:all .15s; }
-    .pill:hover { border-color:#E5D3BA; }
-    .pill.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-
     .pass { position:relative; background:#fff; border:2px solid var(--line); border-radius:26px; box-shadow:0 6px 0 #F3E7D6; transition:transform .18s, box-shadow .18s; display:flex; flex-direction:column; }
-    .pass:hover { transform:translateY(-4px) rotate(-.4deg); box-shadow:0 10px 0 #F0E0CB; }
+    .pass:hover { transform:translateY(-3px); box-shadow:0 9px 0 #F0E0CB; }
     .pass.fav { border-color:var(--coral); box-shadow:0 6px 0 #FFD3C4; }
-    .pass.fav:hover { box-shadow:0 10px 0 #FFC4B0; }
-    .top12 { background:var(--peach); }
-    .top13 { background:var(--mint); }
     .tear { position:relative; height:0; border-top:2.5px dashed var(--line); margin:0 22px; }
     .tear::before, .tear::after { content:""; position:absolute; top:-14px; width:26px; height:26px; border-radius:99px; background:var(--paper); border:2px solid var(--line); }
     .tear::before { left:-37px; clip-path:inset(0 0 0 50%); }
     .tear::after { right:-37px; clip-path:inset(0 50% 0 0); }
     .pass.fav .tear::before, .pass.fav .tear::after { border-color:var(--coral); }
 
-    .sticker { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:10px; }
-    .st-fav { background:var(--sun); color:#7A5200; transform:rotate(-3deg); box-shadow:0 2px 0 #E9C553; }
-    .st-hot { background:#FFE1E1; color:#D64545; }
-    .st-ok { background:#fff; color:var(--mint-ink); }
-    .st-day { background:#fff; color:var(--ink); }
-    .st-plain { background:#fff; color:var(--muted); }
+    .leg { display:grid; grid-template-columns:auto 1fr; column-gap:14px; row-gap:2px; align-items:baseline; }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:99px; margin-right:5px; vertical-align:middle; }
+    .dot-HO { background:var(--ho); } .dot-MU { background:var(--mu); }
 
-    .air { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:3px 10px 3px 8px; border-radius:99px; white-space:nowrap; }
-    .air i { width:8px; height:8px; border-radius:99px; display:inline-block; }
-    .air-HO { background:var(--ho-bg); color:#9A5F00; } .air-HO i { background:var(--ho); }
-    .air-MU { background:var(--mu-bg); color:#1F5FC4; } .air-MU i { background:var(--mu); }
-
-    .btn { font-size:13px; font-weight:600; padding:9px 16px; border-radius:999px; background:var(--ink); color:#fff; white-space:nowrap; transition:background .15s; }
-    .btn:hover { background:#000; }
-    .note { background:#FFF6C9; border-radius:6px 22px 22px 22px; box-shadow:0 4px 0 #F2E3A0; transform:rotate(-.6deg); }
+    .btn { font-size:14px; font-weight:600; padding:9px 16px; border-radius:999px; border:2px solid var(--ink); color:var(--ink); white-space:nowrap; transition:all .15s; }
+    .btn:hover { background:var(--ink); color:#fff; }
+    .pass.fav .btn { background:var(--ink); color:#fff; }
   </style>
 </head>
 <body class="m-0 p-0">
@@ -58,108 +42,102 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <a href="index.html" class="cute text-lg sm:text-xl">🧳 Evan &amp; Alissa</a>
       <nav class="flex items-center gap-1 text-[13px] font-medium overflow-x-auto whitespace-nowrap">
-        <a href="index.html" class="px-3 py-1.5 rounded-full text-[#9A8F83] hover:bg-white transition">🗻 路线A</a>
-        <a href="shizuoka.html" class="px-3 py-1.5 rounded-full text-[#9A8F83] hover:bg-white transition">🌸 路线B</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🗻 路线A</a>
+        <a href="shizuoka.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🌸 路线B</a>
         <a href="flights.html" class="px-3 py-1.5 rounded-full bg-[#3B3530] text-white">✈️ 机票</a>
-        <a href="tools.html" class="px-3 py-1.5 rounded-full text-[#9A8F83] hover:bg-white transition">🧰 工具</a>
+        <a href="tools.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🧰 工具</a>
       </nav>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-    <section class="space-y-3">
-      <h1 class="cute text-4xl sm:text-5xl">我们的春节机票 <span class="inline-block -rotate-6">✈️</span></h1>
-      <p class="text-[15px] text-[#7A6F64]">东京进、大阪回 · 2/5 除夕出发 · 每人含税价（携程 12/9 查的，还没订）</p>
+    <section class="space-y-2">
+      <h1 class="cute text-4xl sm:text-5xl">我们的春节机票 ✈️</h1>
+      <p class="text-[15px] text-[#6E645A]">东京进、大阪回 · 每人含税价 · 携程 12/9 查的，还没订</p>
     </section>
 
     <section id="cards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></section>
 
     <section>
       <details class="group">
-        <summary class="cute text-lg cursor-pointer select-none text-[#7A6F64] list-none flex items-center gap-2">
-          <span class="inline-block transition group-open:rotate-90">▸</span> 其他候选（都不如上面，折起来了）
+        <summary class="cute text-xl cursor-pointer select-none text-[#6E645A] list-none flex items-center gap-2">
+          <span class="inline-block transition group-open:rotate-90">▸</span> 其他候选（都不如上面）
         </summary>
-        <div id="more" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"></div>
-        <div class="note px-4 py-3 text-[13px] leading-relaxed max-w-md mt-6">
-          📝 东航和上航是一家，可以配；东航配吉祥要拆两张单程，每人贵 ¥2–4k，没列。
-        </div>
+        <div id="more" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5"></div>
+        <p class="text-[13px] text-[#A99D90] mt-5">东航和上航是一家，可以配；东航配吉祥要拆两张单程，每人贵 ¥2–4k，没列。</p>
       </details>
     </section>
 
-    <footer class="text-center text-[13px] text-[#9A8F83] pt-6 pb-10">
-      价格会变，订之前再点「去携程看看」核一下 · 付款我们自己来 🫶
-    </footer>
+    <footer class="text-center text-[13px] text-[#A99D90] pt-6 pb-10">价格会变，订之前再去携程核一下 · 付款我们自己来 🫶</footer>
   </main>
 
 <script>
 const GO = {
-  HO:  { fam:'HO', air:'吉祥', no:'HO1379', dep:'08:25', arr:'12:00', from:'PVG', to:'NRT', vibe:'🍱 中午到东京', tight:true },
-  MUe: { fam:'MU', air:'东航', no:'MU523',  dep:'09:10', arr:'12:50', from:'PVG', to:'NRT', vibe:'🍱 中午到东京' },
-  MUl: { fam:'MU', air:'东航', no:'MU575',  dep:'17:25', arr:'20:50', from:'PVG', to:'HND', vibe:'🌙 晚上到东京' }
+  HO:  { fam:'HO', air:'吉祥', no:'HO1379', dep:'08:25', arr:'12:00', route:'浦东 → 成田', what:'中午到东京', tight:true },
+  MUe: { fam:'MU', air:'东航', no:'MU523',  dep:'09:10', arr:'12:50', route:'浦东 → 成田', what:'中午到东京' },
+  MUl: { fam:'MU', air:'东航', no:'MU575',  dep:'17:25', arr:'20:50', route:'浦东 → 羽田', what:'晚上才到东京' }
 };
 const BK = {
-  '12-1338': { day:12, fam:'HO', air:'吉祥', no:'HO1338', dep:'22:10', arr:'23:40', vibe:'🌇 玩到傍晚', tight:true },
-  '12-822':  { day:12, fam:'MU', air:'上航', no:'FM822',  dep:'19:00', arr:'20:25', vibe:'☕ 玩到下午' },
-  '12-1506': { day:12, fam:'HO', air:'吉祥', no:'HO1506', dep:'13:45', arr:'15:15', vibe:'🧳 上午就走' },
-  '12-226':  { day:12, fam:'MU', air:'东航', no:'MU226',  dep:'13:10', arr:'15:10', vibe:'🧳 上午就走' },
-  '12-730':  { day:12, fam:'MU', air:'东航', no:'MU730',  dep:'09:20', arr:'11:00', vibe:'😴 前晚住机场' },
-  '13-1338': { day:13, fam:'HO', air:'吉祥', no:'HO1338', dep:'21:55', arr:'23:25', vibe:'🌇 玩到傍晚', tight:true },
-  '13-822':  { day:13, fam:'MU', air:'上航', no:'FM822',  dep:'19:00', arr:'20:25', vibe:'☕ 玩到下午' },
-  '13-1506': { day:13, fam:'HO', air:'吉祥', no:'HO1506', dep:'13:45', arr:'15:15', vibe:'🧳 上午就走' },
-  '13-226':  { day:13, fam:'MU', air:'东航', no:'MU226',  dep:'13:10', arr:'15:10', vibe:'🧳 上午就走' },
-  '13-730':  { day:13, fam:'MU', air:'东航', no:'MU730',  dep:'09:20', arr:'10:55', vibe:'😴 前晚住机场' }
+  '12-1338': { day:12, fam:'HO', air:'吉祥', no:'HO1338', dep:'22:10', arr:'23:40', what:'玩到傍晚再走', tight:true },
+  '12-822':  { day:12, fam:'MU', air:'上航', no:'FM822',  dep:'19:00', arr:'20:25', what:'玩到下午再走' },
+  '12-1506': { day:12, fam:'HO', air:'吉祥', no:'HO1506', dep:'13:45', arr:'15:15', what:'上午就得走' },
+  '12-730':  { day:12, fam:'MU', air:'东航', no:'MU730',  dep:'09:20', arr:'11:00', what:'前一晚住机场' },
+  '13-1338': { day:13, fam:'HO', air:'吉祥', no:'HO1338', dep:'21:55', arr:'23:25', what:'玩到傍晚再走', tight:true }
 };
-// [去程, 回程, 每人含税价, 贴纸 / 为啥没选]
+// [去程, 回程, 每人价, 标题, 一句话]
 const PICKS = [
-  ['HO',  '12-1338', 7177, '⭐ 首选'],
-  ['MUe', '12-822',  7640, '🛟 吉祥卖完就订这个'],
-  ['HO',  '13-1338', 6799, '🎌 想多玩一天']
+  ['HO',  '12-1338', 7177, '⭐ 首选', '早到逛涉谷，最后一天玩满'],
+  ['MUe', '12-822',  7640, '备选', '吉祥卖完就订这个，余票足'],
+  ['HO',  '13-1338', 6799, '多玩一天', '2/13 回，回来第二天就上班']
 ];
 const MORE = [
-  ['HO',  '12-1506', 6799, '便宜 ¥378，但最后一天上午就得走'],
-  ['MUl', '12-822',  7162, '和首选差不多价，但晚上才到东京'],
-  ['MUe', '12-730',  6397, '便宜 ¥780，但前一晚要住机场'],
-  ['MUl', '12-730',  5919, '最便宜，但晚上到、早上走，两头亏']
+  ['HO',  '12-1506', 6799, '便宜 ¥378', '但最后一天上午就得走'],
+  ['MUl', '12-822',  7162, '和首选差不多价', '但晚上才到东京'],
+  ['MUe', '12-730',  6397, '便宜 ¥780', '但前一晚要住机场'],
+  ['MUl', '12-730',  5919, '最便宜', '但晚上到、早上走，两头亏']
 ];
 const fmt = n => '¥' + n.toLocaleString('en-US');
+const DAYNAME = { 5:'2/5 除夕', 12:'2/12 周五', 13:'2/13 周六' };
 
-const leg = (label, f, from, to) => `
-  <div class="flex items-center justify-between gap-3">
-    <div class="min-w-0">
-      <div class="text-[12px] text-[#9A8F83] font-medium">${label}</div>
-      <div class="num text-[26px] font-semibold leading-tight tracking-tight">${f.dep}<span class="text-[#D6C8B6] mx-1.5 text-xl">✈</span>${f.arr}</div>
-      <div class="num text-[12px] text-[#B5A898] font-medium tracking-wider">${from} → ${to}</div>
+const leg = (tag, date, f) => `
+  <div class="leg">
+    <div class="text-[15px] font-bold">${tag}</div>
+    <div class="flex items-baseline justify-between gap-3">
+      <div class="num text-[28px] font-semibold leading-none tracking-tight">${f.dep}<span class="text-[#D6C8B6] mx-1.5 text-lg">→</span>${f.arr}</div>
+      <div class="text-[15px] font-semibold text-[#6E645A] whitespace-nowrap">${date}</div>
     </div>
-    <span class="air air-${f.fam}"><i></i>${f.air} ${f.no}</span>
+    <div></div>
+    <div class="text-[15px] text-[#3B3530] mt-1">${f.what}</div>
+    <div></div>
+    <div class="text-[12px] text-[#A99D90]"><span class="dot dot-${f.fam}"></span>${f.air} ${f.no}${f.route ? ' · ' + f.route : ' · 关西 → 浦东'}</div>
   </div>`;
 
-function card([gk, bk, p, tag], i, why) {
-  const g = GO[gk], b = BK[bk], fav = !why && i === 0;
+function card([gk, bk, p, title, line], fav, small) {
+  const g = GO[gk], b = BK[bk];
   const url = `https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-${b.day}&cabin=y_s&adult=2&child=0&infant=0`;
-  const st = [];
-  st.push(why ? `<span class="sticker st-plain">🤔 ${tag}</span>` : `<span class="sticker ${fav ? 'st-fav' : 'st-ok'}">${tag}</span>`);
-  st.push(`<span class="sticker st-day">${b.day === 12 ? '🏠 2/12 回' : '🎌 2/13 回'}</span>`);
-  if (g.tight || b.tight) st.push(`<span class="sticker st-hot">🔥 只剩 2–3 张</span>`);
+  const tight = g.tight || b.tight;
   return `<article class="pass ${fav ? 'fav' : ''}">
-    <div class="${b.day === 12 ? 'top12' : 'top13'} rounded-t-[24px] px-5 pt-4 pb-3 flex flex-wrap gap-1.5">${st.join('')}</div>
-    <div class="px-5 pt-4 pb-5 space-y-4 flex-1">
-      ${leg('去 · 2/5 除夕', g, g.from, g.to)}
-      ${leg(`回 · 2/${b.day} 周${b.day === 12 ? '五' : '六'}`, b, 'KIX', 'PVG')}
-      <div class="flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-[#7A6F64]"><span>${g.vibe}</span><span>${b.vibe}</span><span>🛏 住 ${b.day === 12 ? 7 : 8} 晚</span></div>
+    <div class="px-6 pt-6 pb-5 space-y-5 flex-1">
+      <div>
+        <div class="cute ${small ? 'text-xl' : 'text-[26px]'} leading-tight ${fav ? 'text-[#FF7A59]' : ''}">${title}</div>
+        <div class="text-[15px] text-[#6E645A] mt-1">${line}</div>
+      </div>
+      ${leg('去', DAYNAME[5], g)}
+      ${leg('回', DAYNAME[b.day], b)}
     </div>
     <div class="tear"></div>
-    <div class="px-5 py-4 flex items-end justify-between gap-3">
+    <div class="px-6 py-5 flex items-end justify-between gap-3">
       <div>
-        <div class="num text-[34px] font-bold leading-none text-[#FF7A59]">${fmt(p)}<span class="text-[13px] font-medium text-[#B5A898] ml-1">/人</span></div>
-        <div class="text-[12px] text-[#9A8F83] mt-1.5">两个人 <span class="num font-semibold text-[#7A6F64]">${fmt(p * 2)}</span></div>
+        <div class="num ${small ? 'text-[30px]' : 'text-[38px]'} font-bold leading-none">${fmt(p)}<span class="text-[14px] font-medium text-[#A99D90] ml-1">/人</span></div>
+        <div class="text-[13px] text-[#6E645A] mt-2">两人 ${fmt(p * 2)} · 住 ${b.day === 12 ? 7 : 8} 晚${tight ? ' · <span class="text-[#D64545] font-semibold">只剩 2–3 张</span>' : ''}</div>
       </div>
-      <a href="${url}" target="_blank" rel="noopener" class="btn">去携程看看 →</a>
+      <a href="${url}" target="_blank" rel="noopener" class="btn">携程核价</a>
     </div>
   </article>`;
 }
-document.getElementById('cards').innerHTML = PICKS.map((c, i) => card(c, i, false)).join('');
-document.getElementById('more').innerHTML = MORE.map((c, i) => card(c, i, true)).join('');
+document.getElementById('cards').innerHTML = PICKS.map((c, i) => card(c, i === 0, false)).join('');
+document.getElementById('more').innerHTML = MORE.map(c => card(c, false, true)).join('');
 </script>
 </body>
 </html>
