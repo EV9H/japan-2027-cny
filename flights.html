@@ -64,7 +64,7 @@
     </section>
 
     <!-- RESULT -->
-    <section id="result" class="card p-5 space-y-2 sticky bottom-3 shadow-lg border-[#243B55]">
+    <section id="result" class="card p-5 space-y-2 shadow-lg border-[#243B55] scroll-mt-20">
       <div class="text-sm text-[#6B655B]">👆 选一个推荐，或点上面表格里的一格</div>
     </section>
 
@@ -159,10 +159,10 @@ function renderResult() {
     ${b.id==='226' ? '<div class="text-xs text-[#6B655B]">13:10 起飞，2/12 晚仍住京都，2/13 早上赶 HARUKA 去机场。</div>' : ''}
     ${b.eve ? '<div class="text-xs text-[#6B655B]">2/12 白天玩完京都再去关西机场；2/13 周六在家休整，2/14 调休上班。</div>' : ''}`;
 }
-function setSel(g, b) { sel = { g, b }; renderGrid(); renderResult(); }
+function setSel(g, b, scroll) { sel = { g, b }; renderGrid(); renderResult(); if (scroll) document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-g][data-b]');
-  if (c) setSel(c.dataset.g, c.dataset.b);
+  if (c) setSel(c.dataset.g, c.dataset.b, true);
 });
 renderPicks(); renderGrid(); setSel('HO', '1338');
 </script>
