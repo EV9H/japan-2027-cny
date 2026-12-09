@@ -11,144 +11,160 @@
     body { background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
     .serif { font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; }
-    .pill-active { background:var(--fuji); color:#fff; border-color:var(--fuji); }
-    .pill-idle { background:var(--surface); color:var(--ink); border-color:var(--border); }
-    .pill-idle:hover { background:var(--soft); }
-    .opt { transition:box-shadow .15s, transform .15s; }
-    .opt:hover { box-shadow:0 6px 18px rgba(36,59,85,.10); transform:translateY(-1px); }
-    .opt.picked { border-color:var(--fuji); box-shadow:0 0 0 2px var(--fuji) inset; }
-    .tag-ok { background:#E7F0EA; color:var(--matcha); }
-    .tag-warn { background:#FBEBE6; color:var(--verm); }
+    .cell { border:1px solid var(--border); border-radius:12px; background:#fff; cursor:pointer; transition:transform .12s, box-shadow .12s; padding:10px 4px; text-align:center; }
+    .cell:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(36,59,85,.12); }
+    .cell.mixed { background:#F6F3EE; color:#9A9387; }
+    .cell.best { border-color:var(--matcha); background:#EEF5F0; }
+    .cell.sel { background:var(--fuji); color:#fff; border-color:var(--fuji); }
+    .cell.sel .sub { color:#d7e0ec; }
+    .sub { font-size:10px; color:var(--muted); }
+    .pick { transition:box-shadow .15s; cursor:pointer; }
+    .pick:hover { box-shadow:0 6px 18px rgba(36,59,85,.12); }
   </style>
 </head>
 <body class="m-0 p-0">
   <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/92 border-b border-[#E6DFD3]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 min-w-0">
         <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#243B55] text-white text-xs font-bold serif shrink-0">冬</span>
-        <div class="font-bold text-sm sm:text-base truncate">2027 春节日本 · 机票选择对比</div>
+        <div class="font-bold text-sm sm:text-base truncate">机票选择对比</div>
       </a>
       <nav class="flex items-center gap-1.5 text-xs font-medium overflow-x-auto whitespace-nowrap">
         <a href="index.html" class="px-3 py-1.5 rounded-lg text-[#6B655B] hover:bg-[#F3EFE8]">🏔️ 路线A</a>
         <a href="shizuoka.html" class="px-3 py-1.5 rounded-lg text-[#6B655B] hover:bg-[#F3EFE8]">🌸 路线B</a>
-        <a href="flights.html" class="px-3 py-1.5 rounded-lg bg-[#243B55] text-white">✈️ 机票对比</a>
+        <a href="flights.html" class="px-3 py-1.5 rounded-lg bg-[#243B55] text-white">✈️ 机票</a>
         <a href="tools.html" class="px-3 py-1.5 rounded-lg text-[#6B655B] hover:bg-[#F3EFE8]">🧰 工具箱</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-    <section class="card p-5 sm:p-6 bg-gradient-to-r from-[#243B55] to-[#345172] text-white border-0">
-      <h1 class="serif text-xl sm:text-2xl font-bold">✈️ 开口票：2/5 上海→东京进，2/12 大阪关西→上海回</h1>
-      <p class="text-xs sm:text-sm text-white/80 mt-1.5">先选去程，再选回程，下方自动合计两人总价。价格单位 RMB、含税、每人；来源携程，2026-12-09 查询，<strong>仅供比价，未下单</strong>。</p>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-7">
+
+    <section>
+      <h1 class="serif text-2xl sm:text-3xl font-bold">上海 → 东京进，关西 → 上海回</h1>
+      <p class="text-sm text-[#6B655B] mt-1.5">2/5（五）去，2/12（五）回 · 每人含税 RMB · 携程 2026-12-09 16:15 实查，<strong>未下单</strong></p>
     </section>
 
-    <section class="card p-4 sm:p-5 text-xs sm:text-sm space-y-1.5 bg-[#FBEBE6] border-[#F0C9BE]">
-      <div class="font-bold text-[#C84B31]">⚠️ 核价结果与此前报价有出入，下单前请务必在携程多程页核对"去程+回程"组合价</div>
-      <ul class="list-disc pl-5 text-[#4A463F] space-y-1">
-        <li>携程多程列表里的"起"价，是该去程搭配<strong>最便宜回程</strong>的组合价，不是你选的那套的价格。</li>
-        <li>选定去程 HO1379 后，携程回程列表里<strong>没有出现 2/12 晚班（19:00 / 22:10）的组合</strong>，只到 13:10（回程 MU226 组合 ¥7,846/人）。此前报的 HO1379+HO1338 ¥7,177/人<strong>今天没能复现</strong>。</li>
-        <li>但单程查询显示 HO1338 和 FM822 这两班 2/12 晚班确实在售，所以组合价需要你在携程手动确认。</li>
-      </ul>
-    </section>
-
-    <!-- LEG 1 -->
+    <!-- STEP 1: 3 recommended -->
     <section class="space-y-3">
-      <h2 class="serif text-lg sm:text-xl font-bold">① 去程 · 2/5（五）浦东 → 东京</h2>
-      <div id="leg1" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <h2 class="serif text-lg font-bold">先看这 3 个推荐</h2>
+      <div id="picks" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- LEG 2 -->
+    <!-- STEP 2: grid -->
     <section class="space-y-3">
-      <h2 class="serif text-lg sm:text-xl font-bold">② 回程 · 2/12（五）关西 → 上海</h2>
-      <div class="flex flex-wrap gap-2 text-xs" id="leg2-filter">
-        <button data-f="all" class="pill-active px-3 py-1.5 rounded-lg border font-medium cursor-pointer">全部</button>
-        <button data-f="eve" class="pill-idle px-3 py-1.5 rounded-lg border font-medium cursor-pointer">晚班（省 2/12 住宿）</button>
-        <button data-f="day" class="pill-idle px-3 py-1.5 rounded-lg border font-medium cursor-pointer">白天班</button>
+      <h2 class="serif text-lg font-bold">或者自己搭：点一格看总价</h2>
+      <div class="text-xs text-[#6B655B] flex flex-wrap gap-x-4 gap-y-1">
+        <span><span class="inline-block w-3 h-3 rounded bg-[#EEF5F0] border border-[#3F6251] align-middle"></span> 同航司系，最划算</span>
+        <span><span class="inline-block w-3 h-3 rounded bg-[#F6F3EE] border border-[#E6DFD3] align-middle"></span> 跨航司混搭，明显更贵</span>
       </div>
-      <div id="leg2" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="card p-3 sm:p-4 overflow-x-auto">
+        <div id="grid" class="grid gap-2 min-w-[560px]" style="grid-template-columns: 112px repeat(4, 1fr);"></div>
+      </div>
     </section>
 
-    <!-- SUMMARY -->
-    <section class="card p-5 sm:p-6 space-y-3 sticky bottom-3 shadow-lg">
-      <div class="text-xs font-bold text-[#243B55]">🧮 你选的组合</div>
-      <div id="summary" class="text-sm text-[#6B655B]">请先选择去程和回程。</div>
+    <!-- RESULT -->
+    <section id="result" class="card p-5 space-y-2 sticky bottom-3 shadow-lg border-[#243B55]">
+      <div class="text-sm text-[#6B655B]">👆 选一个推荐，或点上面表格里的一格</div>
     </section>
 
-    <section class="card p-5 text-xs text-[#6B655B] space-y-1.5">
-      <div class="font-bold text-[#243B55]">怎么在携程核价（约 2 分钟）</div>
+    <section class="card p-5 text-xs text-[#4A463F] space-y-2">
+      <div class="font-bold text-[#243B55] text-sm">下单前自己再确认一遍（约 2 分钟）</div>
       <ol class="list-decimal pl-5 space-y-1">
-        <li>打开 <a class="underline" href="https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-12&cabin=y_s&adult=2&child=0&infant=0" target="_blank" rel="noopener">携程多程搜索（2 成人，上海⇄东京进/关西出）</a>。</li>
-        <li>第一程选去程航班，第二程列表里找你要的回程，看右侧"多程含税价"，确认两航班同属一张票。</li>
-        <li>注意：开口票别跨航司混搭（此前实测东航去+吉祥回贵约 ¥3,200+/人）；确认行李额与退改规则后再付款。</li>
+        <li>点 <a class="underline text-[#243B55]" href="https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-12&cabin=y_s&adult=2&child=0&infant=0" target="_blank" rel="noopener">携程多程搜索（2 成人）</a>，第一程选去程，第二程选回程，核对右侧"多程含税价"。</li>
+        <li>回程列表很长（约 30 班），要一直往下滚才会出现 19:00、22:10 的晚班。</li>
+        <li>携程提示：吉祥 HO1379 剩约 3 张，晚班 HO1338 约 2 张，<strong>余票很紧，价格随时会变</strong>。</li>
+        <li>付款前确认行李额、退改规则，并保存订单号。</li>
       </ol>
     </section>
 
-    <footer class="text-center text-xs text-[#6B655B] py-6 border-t border-[#E6DFD3]">
-      数据：携程 2026-12-09 查询 · 价格随时变动 · 付款请自行完成
+    <footer class="text-center text-xs text-[#6B655B] py-4 border-t border-[#E6DFD3]">
+      携程 2026-12-09 实查 · 价格随时变动 · 付款请自行完成
     </footer>
   </main>
 
 <script>
-// price = 单人 RMB。status: 'ok' = 今日携程核实；'old' = 此前报价、今日未能复现
-const LEG1 = [
-  { id:'HO1379', air:'吉祥航空', no:'HO1379', time:'08:25 → 12:00', ap:'浦东T2 → 成田T2', plane:'波音787 宽体', price:6024, basis:'携程"起"价（搭最低回程），剩 3 张', status:'ok', note:'早到，14:30 可到涉谷' },
-  { id:'MU727', air:'东方航空', no:'MU727 / FM3045共享', time:'08:20 → 12:00', ap:'浦东T1 → 成田T2', plane:'空客321', price:6397, basis:'携程"起"价（搭最低回程）', status:'ok', note:'早到，与吉祥同时段' },
-  { id:'MU523', air:'东方航空', no:'MU523', time:'09:10 → 12:50', ap:'浦东T1 → 成田T2', plane:'—', price:null, basis:'此前报价，今日未在列表复核', status:'old', note:'下单前请在携程查看' },
-  { id:'MU575', air:'东方航空', no:'MU575', time:'17:25 → 20:50', ap:'浦东T1 → 羽田T3', plane:'—', price:null, basis:'此前报价，今日未复核', status:'old', note:'晚班，不请假；第一天无涉谷时间' }
+// 去程 2/5 浦东→东京
+const GO = [
+  { id:'HO', fam:'HO', name:'吉祥 HO1379', time:'08:25 → 12:00', ap:'成田T2', tag:'早到' },
+  { id:'MUe', fam:'MU', name:'东航 MU523', time:'09:10 → 12:50', ap:'成田T2', tag:'早到' },
+  { id:'MUl', fam:'MU', name:'东航 MU575', time:'17:25 → 20:50', ap:'羽田T3', tag:'晚到' }
 ];
-// price = 单人 RMB，单程查询价（携程 2026-12-09 16:02），组合价以携程多程页为准
-const LEG2 = [
-  { id:'MU730', air:'东方航空', no:'MU730 / FM3052共享', time:'09:20 → 11:00', ap:'关西T1 → 浦东T1', price:3705, eve:false, status:'ok', combo:'与 HO1379 组合 ¥7,306 起（已核）' },
-  { id:'FM1012', air:'上海航空', no:'FM1012 / MU4192共享', time:'10:15 → 12:05', ap:'关西T1 → 浦东T1', price:4089, eve:false, status:'ok', combo:'与 HO1379 组合 ¥7,666 起（已核）' },
-  { id:'MU226', air:'东方航空', no:'MU226', time:'13:10 → 15:10', ap:'关西T1 → 浦东T1', price:4238, eve:false, status:'ok', combo:'与 HO1379 组合 ¥7,846 起（已核）' },
-  { id:'HO1506', air:'吉祥航空', no:'HO1506', time:'13:45 → 15:15', ap:'关西T1 → 浦东', price:4494, eve:false, status:'ok', combo:'组合价待核' },
-  { id:'MU516', air:'东方航空', no:'MU516 / FM3048共享', time:'14:20 → 16:10', ap:'关西T1 → 浦东', price:5155, eve:false, status:'ok', combo:'组合价待核' },
-  { id:'FM822', air:'上海航空', no:'FM822 / MU8650共享', time:'19:00 → 20:25', ap:'关西T1 → 浦东', price:5155, eve:true, status:'ok', combo:'组合价待核（此前报 MU523+FM822 ¥7,640）' },
-  { id:'HO1338', air:'吉祥航空', no:'HO1338', time:'22:10 → 23:40', ap:'关西T1 → 浦东T2', price:5654, eve:true, status:'ok', combo:'组合价待核（此前报 HO1379+HO1338 ¥7,177，今日未复现）' }
+// 回程 2/12 关西→浦东
+const BACK = [
+  { id:'730', fam:'MU', name:'东航 MU730', time:'09:20 → 11:00', tag:'早班', eve:false },
+  { id:'226', fam:'MU', name:'东航 MU226', time:'13:10 → 15:10', tag:'午班', eve:false },
+  { id:'822', fam:'MU', name:'上航 FM822', time:'19:00 → 20:25', tag:'晚班', eve:true },
+  { id:'1338', fam:'HO', name:'吉祥 HO1338', time:'22:10 → 23:40', tag:'夜班', eve:true }
 ];
+// 每人含税价（携程多程页，2026-12-09 实查）
+const PRICE = {
+  HO:  { '730':7306, '226':7846, '822':8776, '1338':7177 },
+  MUe: { '730':6397, '226':7066, '822':7640, '1338':11143 },
+  MUl: { '730':5919, '226':6588, '822':7162, '1338':10393 }
+};
+const HOTEL_SAVE = 1050; // 晚班回程可省 2/12 京都一晚（约 ¥950–1,170 取中）
 const fmt = n => '¥' + n.toLocaleString('en-US');
-let p1 = null, p2 = null, filter = 'all';
+const mixed = (g, b) => g.fam !== b.fam;
 
-function card(o, kind, extra) {
-  const picked = (kind === 1 ? p1 : p2) === o.id ? ' picked' : '';
-  const tag = o.status === 'ok'
-    ? '<span class="tag-ok text-[10px] font-semibold px-2 py-0.5 rounded">今日已查</span>'
-    : '<span class="tag-warn text-[10px] font-semibold px-2 py-0.5 rounded">待核实</span>';
-  return `<button data-k="${kind}" data-id="${o.id}" class="opt card text-left p-4 space-y-1.5 cursor-pointer${picked}">
-    <div class="flex items-center justify-between gap-2"><div class="font-bold text-sm">${o.air} <span class="text-[#6B655B] font-medium">${o.no}</span></div>${tag}</div>
-    <div class="serif text-xl font-bold text-[#243B55]">${o.time}</div>
-    <div class="text-xs text-[#6B655B]">${o.ap}${o.plane ? ' · ' + o.plane : ''}</div>
-    <div class="flex items-baseline justify-between pt-1">
-      <div class="text-lg font-bold text-[#C84B31]">${o.price ? fmt(o.price) : '—'}<span class="text-[11px] font-normal text-[#6B655B]"> /人${kind === 2 ? ' 单程价' : ''}</span></div>
+const PICKS = [
+  { g:'HO', b:'1338', title:'最划算 · 早到 + 晚走', why:'2/5 中午落地逛涉谷，2/12 玩满京都再走。吉祥宽体机。⚠️ 余票紧' },
+  { g:'MUe', b:'822', title:'最稳 · 早到 + 晚走', why:'同样早到晚走，余票足，不用抢，贵约 ¥926（两人）' },
+  { g:'MUl', b:'822', title:'不请假 · 晚班去', why:'2/5 下班再飞，晚上到；2/12 傍晚回。第一天没有涉谷时间' }
+];
+
+let sel = null;
+function renderPicks() {
+  document.getElementById('picks').innerHTML = PICKS.map((p, i) => {
+    const g = GO.find(x => x.id === p.g), b = BACK.find(x => x.id === p.b), pr = PRICE[p.g][p.b];
+    return `<div class="pick card p-4 space-y-1.5" data-g="${p.g}" data-b="${p.b}">
+      <div class="text-[11px] font-bold ${i===0?'text-[#3F6251]':'text-[#6B655B]'}">${i===0?'⭐ ':''}${p.title}</div>
+      <div class="serif text-2xl font-bold text-[#C84B31]">${fmt(pr)}<span class="text-xs font-normal text-[#6B655B]"> /人</span></div>
+      <div class="text-xs">${g.name} ${g.time}</div>
+      <div class="text-xs">${b.name} ${b.time}</div>
+      <div class="text-[11px] text-[#6B655B] pt-1">${p.why}</div></div>`;
+  }).join('');
+}
+function renderGrid() {
+  let h = `<div class="sub self-end pb-1">去程 ↓　回程 →</div>` + BACK.map(b =>
+    `<div class="text-center"><div class="text-xs font-bold">${b.name}</div><div class="sub">${b.time}</div><div class="sub">${b.tag}${b.eve ? ' · 省1晚' : ''}</div></div>`).join('');
+  GO.forEach(g => {
+    h += `<div class="self-center"><div class="text-xs font-bold">${g.name}</div><div class="sub">${g.time}</div><div class="sub">${g.tag} · ${g.ap}</div></div>`;
+    BACK.forEach(b => {
+      const p = PRICE[g.id][b.id], mx = mixed(g,b);
+      const rowMin = Math.min(...BACK.filter(x => !mixed(g,x)).map(x => PRICE[g.id][x.id]));
+      const cls = 'cell' + (mx ? ' mixed' : (p === rowMin ? ' best' : '')) + (sel && sel.g===g.id && sel.b===b.id ? ' sel' : '');
+      h += `<div class="${cls}" data-g="${g.id}" data-b="${b.id}"><div class="text-base font-bold">${fmt(p)}</div><div class="sub">${mx ? '混搭' : '同航司系'}</div></div>`;
+    });
+  });
+  document.getElementById('grid').innerHTML = h;
+}
+function renderResult() {
+  const r = document.getElementById('result');
+  if (!sel) return;
+  const g = GO.find(x => x.id === sel.g), b = BACK.find(x => x.id === sel.b), p = PRICE[g.id][b.id], two = p * 2;
+  const net = b.eve ? two - HOTEL_SAVE : null;
+  r.innerHTML = `
+    <div class="text-xs font-bold text-[#243B55]">你选的组合</div>
+    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+      <div><span class="text-[#6B655B]">去程 2/5</span>　<strong>${g.name}</strong> ${g.time}</div>
+      <div><span class="text-[#6B655B]">回程 2/12</span>　<strong>${b.name}</strong> ${b.time}</div>
     </div>
-    <div class="text-[11px] text-[#6B655B]">${extra}</div></button>`;
+    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 pt-1">
+      <div class="serif text-3xl font-bold text-[#C84B31]">${fmt(two)}<span class="text-sm font-normal text-[#6B655B]"> 两人合计（${fmt(p)}/人）</span></div>
+      ${net ? `<div class="text-sm text-[#3F6251] font-semibold">省 2/12 京都一晚后约 ${fmt(net)}</div>` : ''}
+    </div>
+    ${mixed(g,b) ? '<div class="text-xs text-[#C84B31]">⚠️ 这是跨航司混搭，比同航司系贵很多，一般不建议。</div>' : ''}
+    ${b.id==='730' ? '<div class="text-xs text-[#6B655B]">09:20 起飞要 06:50 前到机场，2/12 晚需住关西机场附近，所以没省住宿。</div>' : ''}
+    ${b.id==='226' ? '<div class="text-xs text-[#6B655B]">13:10 起飞，2/12 晚仍住京都，2/13 早上赶 HARUKA 去机场。</div>' : ''}
+    ${b.eve ? '<div class="text-xs text-[#6B655B]">2/12 白天玩完京都再去关西机场；2/13 周六在家休整，2/14 调休上班。</div>' : ''}`;
 }
-function render() {
-  document.getElementById('leg1').innerHTML = LEG1.map(o => card(o, 1, o.basis + '。' + o.note)).join('');
-  const list = LEG2.filter(o => filter === 'all' || (filter === 'eve') === o.eve);
-  document.getElementById('leg2').innerHTML = list.map(o => card(o, 2, o.combo + (o.eve ? ' · 省 2/12 京都一晚' : ''))).join('');
-  const s = document.getElementById('summary');
-  const a = LEG1.find(o => o.id === p1), b = LEG2.find(o => o.id === p2);
-  if (!a || !b) { s.textContent = '请先选择去程和回程。'; return; }
-  const combo = b.combo.match(/组合 ¥([\d,]+)/);
-  const verified = combo ? Number(combo[1].replace(',', '')) : null;
-  const rows = verified && a.id === 'HO1379'
-    ? `<div class="text-base"><strong class="text-[#C84B31]">${fmt(verified)}/人起</strong>（携程已核组合价），两人约 <strong>${fmt(verified * 2)}</strong></div>`
-    : `<div>去程与回程组合价<strong>今天没能在携程核到</strong>。单程价相加仅供参考：${a.price ? fmt(a.price + b.price) + '/人' : '去程价未知'}，实际以携程多程页为准。</div>`;
-  s.innerHTML = `<div class="font-semibold text-[#1C1B18]">${a.air} ${a.no} ${a.time}　＋　${b.air} ${b.no} ${b.time}</div>${rows}${b.eve ? '<div class="text-xs mt-1">晚班回程：2/12 白天可玩完京都，省一晚酒店（约 ¥950–1,170），2/13 周六在家休整。</div>' : ''}`;
-}
+function setSel(g, b) { sel = { g, b }; renderGrid(); renderResult(); }
 document.addEventListener('click', e => {
-  const c = e.target.closest('.opt');
-  if (c) { if (c.dataset.k === '1') p1 = c.dataset.id; else p2 = c.dataset.id; render(); return; }
-  const f = e.target.closest('#leg2-filter button');
-  if (f) {
-    filter = f.dataset.f;
-    document.querySelectorAll('#leg2-filter button').forEach(b => b.className = (b === f ? 'pill-active' : 'pill-idle') + ' px-3 py-1.5 rounded-lg border font-medium cursor-pointer');
-    render();
-  }
+  const c = e.target.closest('[data-g][data-b]');
+  if (c) setSel(c.dataset.g, c.dataset.b);
 });
-render();
+renderPicks(); renderGrid(); setSel('HO', '1338');
 </script>
 </body>
 </html>
