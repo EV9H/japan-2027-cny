@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日行程 · 路线B 🗓️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --paper:#FFF9F0; --dot:#F1E4D0; --ink:#3B3530; --ink2:#6E645A; --muted:#A99D90; --line:#F0E6D8; --coral:#FF7A59; --red:#D64545; --mint:#2F8A63; }
+    html { font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif; scroll-behavior:smooth; }
+    body { background:var(--paper); background-image:radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size:20px 20px; color:var(--ink); -webkit-font-smoothing:antialiased; }
+    .cute { font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; letter-spacing:.02em; }
+    .num { font-family:"Fredoka","Noto Sans SC",sans-serif; }
+    .card { background:#fff; border:2px solid var(--line); border-radius:26px; box-shadow:0 6px 0 #F3E7D6; }
+    .day { min-width:84px; padding:10px 12px; border-radius:18px; background:#fff; border:2px solid var(--line); cursor:pointer; transition:all .15s; text-align:center; }
+    .day:hover { border-color:#E5D3BA; }
+    .day.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .day.on .sub { color:#E9DFD3; }
+    .seg { padding:7px 14px; border-radius:999px; font-size:14px; font-weight:600; background:#fff; border:2px solid var(--line); cursor:pointer; }
+    .seg.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .tl { position:relative; padding-left:22px; }
+    .tl::before { content:""; position:absolute; left:6px; top:10px; bottom:10px; width:2.5px; background:var(--line); border-radius:2px; }
+    .tl-item { position:relative; padding:10px 0 14px; }
+    .tl-item::before { content:""; position:absolute; left:-21px; top:19px; width:12px; height:12px; border-radius:99px; background:#fff; border:3px solid #E5D3BA; }
+    .tl-item.key::before { border-color:var(--coral); background:var(--coral); }
+    .move { display:inline-flex; flex-wrap:wrap; gap:4px 8px; align-items:center; margin-top:6px; padding:6px 12px; border-radius:12px; background:#F7F1E8; font-size:13px; color:var(--ink2); }
+    .warn { background:#FFF1EC; border-radius:18px; }
+    #map { height:340px; border-radius:20px; border:2px solid var(--line); z-index:0; }
+    .pin { background:var(--ink); color:#fff; border-radius:99px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font:600 12px Fredoka, sans-serif; border:2px solid #fff; box-shadow:0 2px 4px rgba(0,0,0,.25); }
+    .pin.home { background:var(--coral); }
+    .leaflet-tooltip { font-family:"Noto Sans SC",sans-serif; font-size:12px; border-radius:10px; }
+    table.h { width:100%; border-collapse:collapse; font-size:14px; }
+    table.h th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; padding:8px 10px; border-bottom:2px solid var(--line); }
+    table.h td { padding:9px 10px; border-bottom:1px solid var(--line); }
+    summary { list-style:none; } summary::-webkit-details-marker { display:none; }
+  </style>
+</head>
+<body class="m-0 p-0">
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FFF9F0]/85 border-b-2 border-[#F0E6D8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="cute text-lg sm:text-xl shrink-0">🧳 Evan &amp; Alissa</a>
+      <nav class="flex items-center gap-1 text-[13px] font-medium overflow-x-auto whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🗻 路线A</a>
+        <a href="shizuoka.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🌸 路线B</a>
+        <a href="plan.html" class="px-3 py-1.5 rounded-full bg-[#3B3530] text-white">🗓️ 行程</a>
+        <a href="flights.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">✈️ 机票</a>
+        <a href="tools.html" class="px-3 py-1.5 rounded-full text-[#A99D90] hover:bg-white transition">🧰 工具</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- 标题 -->
+    <section class="space-y-3">
+      <h1 class="cute text-4xl sm:text-5xl">路线B · 每日行程 🗓️</h1>
+      <p class="text-[16px] text-[#6E645A]">东京 3 晚 → 热海 1 晚 → 静冈看富士山 → 京都 3–4 晚</p>
+      <p class="text-[13px] text-[#A99D90]">交通时刻：Yahoo!乗換案内 2026-12 时刻表实查 · 酒店：携程 12/9 实查 · 100 日元 ≈ ¥4.8</p>
+    </section>
+
+    <!-- 总花费 -->
+    <section class="card p-6 sm:p-7">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="cute text-2xl">两个人一共大概</div>
+          <div class="num text-[44px] font-bold leading-none mt-2" id="grand"></div>
+          <div class="text-[14px] text-[#6E645A] mt-2">不含购物 · 酒店按下面的首选算</div>
+        </div>
+        <div class="flex gap-2" id="ret-toggle">
+          <button class="seg on" data-ret="12">2/12 晚上回</button>
+          <button class="seg" data-ret="13">2/13 中午回</button>
+        </div>
+      </div>
+      <div id="budget" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6"></div>
+    </section>
+
+    <!-- 要注意 -->
+    <section class="warn p-5 sm:p-6 space-y-2.5">
+      <div class="cute text-xl">⚠️ 先知道这 4 件事</div>
+      <ul class="space-y-2 text-[15px] leading-relaxed">
+        <li><b>热海樱花祭 2/7 就结束了</b>，我们 2/8 到，花大概率还在，但可能过了最盛。</li>
+        <li><b>日本平夢テラス 2/9 室内馆休息</b>（每月第 2 个周二），外面的 360° 观景回廊照常开，看富士山不受影响。</li>
+        <li><b>2/11 是日本建国纪念日</b>，京都市区人多，那天安排去宇治和近江八幡。</li>
+        <li><b>大箱子 2/8 早上从东京酒店寄到京都酒店</b>，热海、静冈只背一个过夜包。</li>
+      </ul>
+    </section>
+
+    <!-- 每日 -->
+    <section class="space-y-5" id="days">
+      <div class="flex items-end justify-between gap-3 flex-wrap">
+        <h2 class="cute text-3xl">每天怎么走</h2>
+      </div>
+      <div id="day-pills" class="flex gap-2 overflow-x-auto pb-2"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 card p-6 sm:p-7" id="day-body"></div>
+        <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
+          <div id="map"></div>
+          <div class="card p-5" id="day-spend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 酒店 -->
+    <section class="space-y-6" id="hotels">
+      <div>
+        <h2 class="cute text-3xl">住哪里 🛏</h2>
+        <p class="text-[14px] text-[#6E645A] mt-1">价格是一间房（两人）每晚含税，已点进详情页核对：可免费取消、两人床型。是你携程账号能拿到的价，会变。</p>
+      </div>
+      <div id="hotel-blocks" class="space-y-10"></div>
+    </section>
+
+    <!-- 清单 -->
+    <section class="card p-6 sm:p-7 space-y-4">
+      <h2 class="cute text-3xl">出发前要做的 ✅</h2>
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px]" id="todo"></div>
+    </section>
+
+    <footer class="text-center text-[13px] text-[#A99D90] pt-4 pb-10">还没订任何东西 · 价格和时刻出发前再核一次 · 付款我们自己来 🫶</footer>
+  </main>
+
+<script>
+const RATE = 0.048;
+const rmb = n => '¥' + Math.round(n * RATE).toLocaleString('en-US');
+const yen = n => `${n.toLocaleString('en-US')} 日元 <span class="text-[#A99D90]">(约 ${rmb(n)})</span>`;
+const fmt = n => '¥' + Math.round(n).toLocaleString('en-US');
+
+/* ---------------- 每日行程 ---------------- */
+// slot: t 时间, w 做什么, n 补充, mv 交通 {x 说明, y 日元/人}, key 重点
+const DAYS = [
+  { d:'2/5', wd:'五', tag:'除夕', city:'东京', ico:'🗼', title:'落地东京，涉谷逛街，年夜饭',
+    sleep:'东京 · 银座',
+    slots:[
+      { t:'08:25', w:'吉祥 HO1379 浦东 T2 起飞', n:'订东航的话是 09:10 起飞、12:50 到，下面整体往后推 50 分钟' },
+      { t:'12:00', w:'成田 T2 落地，入境取行李', n:'预留 1 小时。手机钱包里开好 Suica，刷卡坐车' },
+      { t:'13:30', w:'坐 Skyliner 进城', mv:{ x:'Skyliner 32 号 13:30 → 京成上野，走到上野站换银座线 → 银座 14:44', y:2745 } },
+      { t:'15:00', w:'银座酒店办入住、放行李' },
+      { t:'15:30', w:'银座线直达涉谷', mv:{ x:'银座 15:30 → 涉谷 15:45，不用换乘', y:209 } },
+      { t:'16:00', w:'涉谷逛街', n:'Shibuya PARCO、涉谷 Loft、@cosme TOKYO、药妆店。17:15 左右天黑', key:true },
+      { t:'19:00', w:'🧧 年夜饭', n:'涉谷烤肉或寿喜烧。除夕当天，提前 2–3 周在 TableCheck 订位', key:true },
+      { t:'21:30', w:'银座线回酒店', mv:{ x:'涉谷 → 银座 15 分钟', y:209 } }
+    ],
+    spend:{ move:3163, ticket:0, food:10000 },
+    pins:[[35.7647,140.3863,'成田机场'],[35.6680,139.7660,'酒店 · 银座',1],[35.6595,139.7005,'涉谷 PARCO / Loft']] },
+
+  { d:'2/6', wd:'六', tag:'初一', city:'东京', ico:'🗼', title:'代官山、中目黑、表参道，六本木看夜景',
+    sleep:'东京 · 银座',
+    slots:[
+      { t:'09:30', w:'去代官山', mv:{ x:'银座 → 赤坂见附 → 表参道 → 涉谷 → 东横线 → 代官山，约 28 分钟', y:349 } },
+      { t:'10:00', w:'代官山茑屋书店，喝咖啡', key:true },
+      { t:'11:30', w:'沿目黑川走到中目黑，午饭', n:'步行 10 分钟，河边小店多' },
+      { t:'14:00', w:'表参道、根津美术馆', n:'美术馆庭园很静，约 1,300 日元，16:30 前入场', mv:{ x:'中目黑 → 表参道，地铁约 15 分钟', y:210 } },
+      { t:'16:30', w:'六本木 Hills 展望台', n:'看 17:15 日落和东京塔亮灯，门票约 2,000 日元', key:true },
+      { t:'19:00', w:'六本木或银座吃晚饭，回酒店', mv:{ x:'六本木 → 银座，日比谷线 10 分钟', y:180 } }
+    ],
+    spend:{ move:1000, ticket:3300, food:7000 },
+    pins:[[35.6680,139.7660,'酒店 · 银座',1],[35.6488,139.6996,'代官山茑屋'],[35.6440,139.6990,'中目黑'],[35.6624,139.7175,'根津美术馆'],[35.6605,139.7292,'六本木 Hills']] },
+
+  { d:'2/7', wd:'日', tag:'初二', city:'东京', ico:'🗼', title:'清澄白河咖啡，银座步行街，晚上收拾行李',
+    sleep:'东京 · 银座',
+    slots:[
+      { t:'09:30', w:'去清澄白河', mv:{ x:'银座 → 大手町 → 半藏门线 → 清澄白河，约 20 分钟', y:178 } },
+      { t:'10:00', w:'蓝瓶咖啡日本 1 号店、东京都现代美术馆', n:'街区安静，慢慢逛', key:true },
+      { t:'12:30', w:'门前仲町吃午饭' },
+      { t:'14:00', w:'银座步行者天国', n:'周六日 12:00–17:00 中央通封路成步行街。伊东屋文具、GINZA SIX、无印良品旗舰店', key:true },
+      { t:'18:00', w:'晚饭 + 回酒店收拾', n:'把去热海、静冈要用的两天衣物装进一个小包，其余装大箱' }
+    ],
+    spend:{ move:600, ticket:1500, food:7000 },
+    pins:[[35.6680,139.7660,'酒店 · 银座',1],[35.6810,139.7960,'蓝瓶咖啡'],[35.6795,139.8080,'东京都现代美术馆'],[35.6717,139.7650,'银座中央通']] },
+
+  { d:'2/8', wd:'一', tag:'', city:'热海', ico:'♨️', title:'新干线到热海，看早樱，MOA 美术馆，泡温泉',
+    sleep:'热海 · 温泉酒店（一泊二食）',
+    slots:[
+      { t:'08:30', w:'大箱子交给酒店前台寄京都', n:'黑猫宅急便，写京都酒店名、地址、2/9 入住、护照拼音。约 2,000–3,200 日元/箱，看尺寸', key:true },
+      { t:'09:27', w:'东京站坐新干线到热海', mv:{ x:'こだま 813 号 09:27 → 热海 10:12，自由席就行', y:3740 }, n:'从银座走到东京站约 15 分钟，或有乐町坐 1 站' },
+      { t:'10:30', w:'过夜包放酒店，走去糸川游步道看热海樱', n:'后乐园酒店：站前麦当劳对面坐免费接驳车。樱花沿河种，步行 15 分钟', key:true },
+      { t:'12:00', w:'热海银座商店街吃午饭', n:'海鲜盖饭、温泉馒头' },
+      { t:'13:00', w:'坐巴士上山去 MOA 美术馆', mv:{ x:'热海站 8 号站台，约 10–20 分钟；打车约 5 分钟、1,000 日元左右', y:220 }, n:'门票约 2,000 日元，周四休息（我们周一去 ✔︎）。万花筒穹顶 + 落地窗看海', key:true },
+      { t:'15:30', w:'下山回酒店办入住' },
+      { t:'16:30', w:'泡温泉看海上日落', n:'热海日落约 17:15', key:true },
+      { t:'18:00', w:'酒店晚餐' }
+    ],
+    spend:{ move:4400, ticket:2000, food:3000 },
+    pins:[[35.6812,139.7671,'东京站'],[35.1037,139.0777,'热海站'],[35.0960,139.0730,'糸川游步道 · 热海樱'],[35.1080,139.0700,'MOA 美术馆'],[35.0960,139.0790,'酒店 · 热海',1]] },
+
+  { d:'2/9', wd:'二', tag:'', city:'静冈 → 京都', ico:'🗻', title:'日本平看富士山，清水港吃金枪鱼，傍晚到京都',
+    sleep:'京都 · 三条/河原町',
+    slots:[
+      { t:'07:00', w:'早起泡温泉、吃早饭' },
+      { t:'09:13', w:'热海坐新干线到静冈', mv:{ x:'こだま 09:13 → 静冈 09:48', y:3100 } },
+      { t:'10:00', w:'静冈站投币柜存过夜包', n:'大号柜约 700 日元' },
+      { t:'10:32', w:'上日本平', mv:{ x:'JR 一站到东静冈，换静铁巴士 41 路 → 日本平夢テラス入口 11:15', y:700 } },
+      { t:'11:15', w:'日本平夢テラス 360° 回廊看富士山', n:'上午最容易看清。今天室内馆休息，外面回廊照开，免费', key:true },
+      { t:'12:31', w:'下山去清水港', mv:{ x:'巴士回东静冈，换 JR 到清水 13:14', y:750 } },
+      { t:'13:20', w:'河岸の市 · まぐろ館吃金枪鱼盖饭', n:'清水站走 5 分钟。店家各自休息日，周二基本都开', key:true },
+      { t:'15:30', w:'回静冈站拿包', mv:{ x:'清水 → 静冈 JR 约 12 分钟', y:330 } },
+      { t:'16:07', w:'光号新干线直达京都', mv:{ x:'ひかり 717 号 16:07 → 京都 17:37，自由席', y:9900 }, n:'坐右边 E 座，出发后还能回头看富士山', key:true },
+      { t:'18:00', w:'京都酒店入住，大箱子已经到了' },
+      { t:'19:00', w:'先斗町、木屋町吃晚饭，鸭川散步' }
+    ],
+    spend:{ move:14780, ticket:350, food:6000 },
+    pins:[[35.1037,139.0777,'热海站'],[34.9717,138.3890,'静冈站'],[34.9712,138.4657,'日本平夢テラス'],[35.0130,138.4930,'清水 · 河岸の市'],[34.9858,135.7588,'京都站'],[35.0085,135.7620,'酒店 · 京都',1]] },
+
+  { d:'2/10', wd:'三', tag:'', city:'京都', ico:'⛩️', title:'东山：清水寺、二三年坂、南禅寺、哲学之道',
+    sleep:'京都',
+    slots:[
+      { t:'07:40', w:'打车去清水寺', n:'约 10 分钟、1,500 日元左右。早去人少' },
+      { t:'08:00', w:'清水寺', n:'6:00 就开门，门票 500 日元', key:true },
+      { t:'09:15', w:'二年坂、三年坂、八坂塔慢慢走下来' },
+      { t:'10:30', w:'八坂神社、祇园花见小路' },
+      { t:'12:00', w:'祇园吃午饭' },
+      { t:'13:30', w:'南禅寺：三门 + 水路阁', mv:{ x:'祇园 → 蹴上，巴士/地铁约 15 分钟', y:230 }, n:'冬天 8:40–16:30，三门约 600 日元', key:true },
+      { t:'15:00', w:'沿哲学之道往北走', n:'约 2 公里，冬天人少很安静' },
+      { t:'17:00', w:'回河原町，晚饭 + 逛锦市场附近', mv:{ x:'巴士回四条河原町', y:230 } }
+    ],
+    spend:{ move:2000, ticket:1100, food:7000 },
+    pins:[[35.0085,135.7620,'酒店 · 京都',1],[34.9949,135.7850,'清水寺'],[34.9980,135.7810,'二年坂 · 三年坂'],[35.0036,135.7785,'八坂神社'],[35.0110,135.7940,'南禅寺'],[35.0230,135.7950,'哲学之道']] },
+
+  { d:'2/11', wd:'四', tag:'建国日', city:'宇治 · 近江八幡', ico:'🍵', title:'避开京都人潮：宇治平等院抹茶，近江八幡',
+    sleep:'京都',
+    slots:[
+      { t:'08:37', w:'JR 奈良线去宇治', mv:{ x:'京都 08:37 → 宇治 09:00', y:240 } },
+      { t:'09:15', w:'平等院凤凰堂', n:'门票约 700 日元；进凤凰堂内部另付约 300 日元，现场排号，每 20 分钟一批', key:true },
+      { t:'11:00', w:'中村藤吉本店喝抹茶、吃抹茶甜点', n:'节假日要排队，早点去' },
+      { t:'13:07', w:'去近江八幡', mv:{ x:'宇治 13:07 → 京都换琵琶湖线 → 近江八幡 14:17', y:990 } },
+      { t:'14:30', w:'La Collina 草屋顶甜品屋、八幡堀老街', n:'从车站坐巴士约 10 分钟', key:true },
+      { t:'16:36', w:'回京都', mv:{ x:'新快速 16:36 → 京都 17:12', y:680 } },
+      { t:'18:00', w:'晚饭' }
+    ],
+    spend:{ move:2200, ticket:1000, food:7000 },
+    pins:[[34.9858,135.7588,'京都站'],[34.8893,135.8077,'平等院'],[34.8910,135.8050,'中村藤吉'],[35.1290,136.0950,'La Collina'],[35.1395,136.0870,'八幡堀'],[35.0085,135.7620,'酒店 · 京都',1]] },
+
+  { d:'2/12', wd:'五', tag:'', city:'京都', ico:'🎋', title:'岚山竹林、天龙寺，下午买伴手礼',
+    sleep:{ 12:'飞机上 → 回家', 13:'京都（多住一晚）' },
+    slots:[
+      { t:'08:03', w:'JR 嵯峨野线去岚山', mv:{ x:'京都 08:03 → 嵯峨岚山 08:22', y:240 } },
+      { t:'08:30', w:'竹林小径', n:'9 点前人最少', key:true },
+      { t:'09:00', w:'天龙寺庭园', n:'8:30 开门，庭园 500 日元', key:true },
+      { t:'10:30', w:'渡月桥、岚山商店街，吃午饭' },
+      { t:'13:00', w:'回市区，锦市场、高岛屋买伴手礼', mv:{ x:'嵯峨岚山 → 京都', y:240 } }
+    ],
+    tail:{
+      12:[
+        { t:'17:00', w:'回酒店拿寄存的行李' },
+        { t:'18:30', w:'HARUKA 去关西机场', mv:{ x:'京都站 30 号站台，约 75–90 分钟', y:3060 }, n:'起飞前 3 小时左右到机场比较稳', key:true },
+        { t:'22:10', w:'吉祥 HO1338 关西 → 浦东 23:40' }
+      ],
+      13:[
+        { t:'18:00', w:'晚饭，京都最后一晚' }
+      ]
+    },
+    spend:{ move:{12:3780, 13:720}, ticket:500, food:7000 },
+    pins:[[35.0085,135.7620,'酒店 · 京都',1],[35.0170,135.6713,'竹林小径'],[35.0158,135.6737,'天龙寺'],[35.0127,135.6778,'渡月桥'],[35.0050,135.7650,'锦市场']] },
+
+  { d:'2/13', wd:'六', tag:'', city:'回家', ico:'🏠', title:'', only13:true,
+    title12:'在家休息一天（2/14 调休上班）', title13:'睡到自然醒，中午飞回上海',
+    sleep:{ 12:'家', 13:'家' },
+    slots:[],
+    tail:{
+      12:[ { t:'全天', w:'在家休息，2/14 周日调休上班' } ],
+      13:[
+        { t:'08:30', w:'退房，吃早饭' },
+        { t:'09:30', w:'HARUKA 去关西机场', mv:{ x:'はるか 15 号 09:30 → 关西机场 10:57', y:3060 }, key:true },
+        { t:'13:10', w:'东航 MU226 关西 → 浦东 15:10' },
+        { t:'16:30', w:'到家 🏠' }
+      ]
+    },
+    spend:{ move:{12:0, 13:3060}, ticket:0, food:{12:0, 13:2000} },
+    pins:[[35.0085,135.7620,'酒店 · 京都',1],[34.9858,135.7588,'京都站'],[34.4320,135.2304,'关西机场']] }
+];
+
+/* ---------------- 酒店 ---------------- */
+const HOTELS = [
+  { key:'tokyo', name:'东京 · 银座', nights:3, dates:'2/5–2/8', why:'银座去涉谷、六本木都是地铁直达，2/8 去东京站坐新干线只要 15 分钟。',
+    picks:[
+      { star:'⭐ 首选', n:'东京银座6丁目皇家花园酒店', s:4.6, r:'2,147', p:1541, room:'特大床 2.2 米，或两张 1.1 米单人床', cxl:'2/1 前免费取消', meal:'不含早（含早 ¥1,808）',
+        good:'2024 年新开，地下有温泉大浴场；床垫好、隔音好、有浴缸；东银座站走 5 分钟。', bad:'离银座中心走路稍远一点；房间不算大。' },
+      { star:'备选', n:'三井花园酒店银座普米尔', s:4.6, r:'1,382', p:1657, room:'1.5 米大床', cxl:'2/3 前免费取消', meal:'不含早（含早 ¥1,945）',
+        good:'16 楼大堂正对东京塔；对面就是堂吉诃德，楼下 24 小时罗森；中文自助入住。', bad:'房间局促；卫浴有点旧，有住客说淋浴头有水垢。' }
+    ],
+    more:[
+      ['三井花园酒店银座五丁目',4.5,'2,637',1661,1661,'有大浴池'],['帝国饭店 东京',4.7,'2,662',3007,2556,'老牌五星'],['千禧 三井花园酒店 银座',4.6,'2,171',2367,2367,'楼下东银座站'],
+      ['东京银座大和鲁内精选',4.6,'1,212',1473,1252,'2026 年 4 月翻新'],['东京银座雷姆普拉斯',4.6,'610',1371,1215,'房间有按摩椅'],['银座广场酒店',4.5,'587',2064,1650,'大浴场'],
+      ['银座回廊街皇家花园 CANVAS',4.5,'447',1471,1471,'房间有投影'],['银座名铁穆瑟酒店',4.5,'1,214',1065,1065,'浴缸宽'],['银座国际酒店',4.5,'742',1106,884,''],
+      ['东京银座蒙特利拉苏瑞',4.5,'791',1404,842,'法式复古'],['银座超级酒店 天然温泉',4.5,'843',1278,1086,'天然温泉'],['The Blossom 日比谷',4.6,'697',2026,1944,'高楼层城景'],
+      ['YOTEL 东京银座',4.5,'585',1010,1010,''],['东京新桥大和 ROYNET',4.6,'393',1030,1030,'离新桥站近'],['相铁 FRESA INN 银座七丁目',4.5,'882',1284,963,''],
+      ['东京银座8 皇家花园 CANVAS',4.6,'225',1761,1761,''],['karaksa hotel premier 银座',4.7,'246',3661,2306,'免费酒廊']
+    ] },
+  { key:'atami', name:'热海 · 温泉', nights:1, dates:'2/8–2/9', why:'只住一晚，挑含早晚餐、有接驳车的，省心。',
+    picks:[
+      { star:'⭐ 首选', n:'热海后乐园酒店', s:4.5, r:'226', p:1777, room:'新馆双床（两张 1.2 米）', cxl:'1/31 前免费取消', meal:'含早餐 + 晚餐',
+        good:'房间大、面海，早晚餐都好；站前麦当劳对面坐免费接驳车，不用预约；走 1 分钟到热海城缆车。', bad:'"庭景"房其实大多对着停车场；接驳车高峰时会坐满。' },
+      { star:'房间带露天温泉', n:'热海露台拉比斯塔 La Vista', s:4.7, r:'204', p:1574, room:'东翼双床，房间自带露天浴池', cxl:'2/1 前免费取消', meal:'不含餐（晚餐另付）',
+        good:'很新；免费饮料、晚上免费拉面夜宵；车站有接驳车，马路对面就是沙滩。', bad:'被子偏厚偏硬；这个价不含晚餐，两人晚饭要另外 ¥500–1,000。' },
+      { star:'最便宜', n:'热海海滨 Spa 度假酒店', s:4.5, r:'191', p:1094, room:'和洋室，两张单人床', cxl:'2/2 前免费取消', meal:'含早餐',
+        good:'便宜，海景，房间翻新过，离车站 830 米。', bad:'温泉不是天然的；窗外视线会被马路挡一点；从车站过来要走坡和楼梯。' }
+    ],
+    more:[
+      ['热海珍珠之星酒店',4.8,'597',4556,3325,'顶级海景，带榻榻米'],['新赤尾酒店',4.4,'448',1915,1915,'悬崖无边海景温泉，含早晚'],['热海渐强巴赫大酒店',4.7,'58',4510,3156,'山顶私汤房'],
+      ['热海宗纪温泉酒店',4.7,'86',2463,2463,'顶楼露台'],['大江户温泉物语 热海',4.6,'57',1461,1387,'含自助早晚餐'],['热海温泉樱花屋',4.5,'173',1868,1868,'传统旅馆，怀石'],
+      ['热海隐居度假屋 Atami Retreat',4.8,'241',1574,1574,''],['热海石亭酒店',4.7,'40',2724,2587,'庭院别墅'],['一番地温泉旅馆',4.5,'111',1657,1574,'近车站'],
+      ['新相模屋酒店',4.8,'253',2640,2640,'海景双床'],['贯一酒店',4.6,'51',1251,1251,''],['锦月 热海山庄',4.5,'170',1003,915,'半山，有接送'],
+      ['石之屋 热海',4.5,'45',3062,2755,'海景半露天温泉'],['热海王子酒店',4.5,'394',787,747,''],['热海・伊豆山 佳久',4.6,'42',5408,5137,'高级旅馆']
+    ] },
+  { key:'kyoto', name:'京都 · 三条/河原町', nights:3, dates:'2/9–2/12', why:'三条、河原町走路就到鸭川、锦市场、祇园，去哪都方便。2/13 回就多住一晚。',
+    picks:[
+      { star:'⭐ 首选', n:'三井花园酒店京都三条普米尔', s:4.7, r:'728', p:1014, room:'1.63 米大床，或两张 1.22 米床', cxl:'2/5 前免费取消', meal:'不含早',
+        good:'新，有大浴场；大堂免费咖啡和饮料；走路到锦市场，附近有超市。', bad:'早餐以西式为主，选择不多。' },
+      { star:'房间大', n:'京都高濑川休雷克盖特酒店', s:4.7, r:'1,793', p:1110, room:'1.8 米大床，或两张 1 米单人床', cxl:'2/7 前免费取消', meal:'不含早（含早 ¥1,264）',
+        good:'房间大、落地窗看东山；早餐厨师现做；楼下蓝瓶咖啡，走路到鸭川。', bad:'有住客说早餐上得慢。' },
+      { star:'顶楼温泉', n:'四条河原町温泉 空庭 Terrace 京都', s:4.7, r:'953', p:1143, room:'1.5–1.6 米大床', cxl:'1/10 18:00 前免费取消（很早！）', meal:'不含早',
+        good:'顶楼天然温泉，露台酒吧泡脚看东山，每天傍晚免费一杯；出门就是高岛屋。', bad:'房间小；免费取消截止早，1/10 就锁死。' }
+    ],
+    more:[
+      ['京都八条 都酒店',4.6,'11,302',1019,385,'京都站对面'],['三井花园酒店 京都四条',4.6,'2,554',822,378,'大浴场'],['天然温泉 御宿野乃 京都七条',4.6,'2,561',1244,753,'全馆榻榻米，免费夜宵拉面'],
+      ['京都好自然酒店',4.7,'1,361',2406,1439,'庭院'],['京都悠洛悦苑',4.6,'377',920,920,'紧邻三条站和鸭川'],['京都阿拉酒店',4.7,'4,246',410,410,'顶楼温泉，近京都站'],
+      ['京都东急酒店',4.5,'1,009',591,412,'京都站免费接驳'],['京都祇园塞莱斯廷',4.8,'855',2899,1375,'近清水寺'],['三井花园 京都河原町净教寺',4.7,'710',1485,804,''],
+      ['京都四条乌丸大和 ROYNET',4.6,'1,441',560,448,''],['京阪京都站南酒店',4.7,'2,054',1168,642,''],['京都千年酒店',4.8,'777',3326,1663,''],
+      ['京都大仓酒店',4.7,'510',1017,915,'近市政厅'],['京都三条皇家花园',4.7,'552',657,657,''],['京都 Emion',4.7,'938',746,461,'近京都站'],
+      ['京都威斯汀都',4.7,'1,227',1886,1886,'蹴上，近南禅寺'],['京都四条乌丸希尔顿花园',4.6,'743',721,721,'']
+    ] }
+];
+
+/* ---------------- 清单 ---------------- */
+const TODO = [
+  ['现在', '锁三家免费取消酒店（空庭 Terrace 1/10 截止取消，其他 1/31–2/7）'],
+  ['现在', '订 2/5 除夕年夜饭（TableCheck）'],
+  ['现在', '买旅行险：医疗 + 行程取消，确认不排除“政府旅行警告”'],
+  ['1 月', '手机钱包开 Suica；装好 Yahoo!乗換案内、Google Maps 离线地图'],
+  ['1 月', 'HARUKA 在 Klook 买外国人优惠券，乘车前 30 天起在 WEST QR 划座'],
+  ['出发前', '外交部「中国领事」App 登记；装 NERV 地震预警'],
+  ['2/7 晚', '收拾：过夜包（2 天衣物、充电器、护照）和大箱分开'],
+  ['2/8 早', '大箱交东京酒店前台寄黑猫到京都酒店，写清 2/9 入住']
+];
+
+/* ---------------- 计算 ---------------- */
+let RET = '12';
+const pick = (v) => (v && typeof v === 'object') ? v[RET] : v;
+const FLIGHT = { 12:14354, 13:14132 };
+const HOTEL_NIGHTS = () => {
+  const t = HOTELS[0].picks[0].p * 3, a = HOTELS[1].picks[0].p, k = HOTELS[2].picks[0].p * (RET === '13' ? 4 : 3);
+  return t + a + k;
+};
+function totals() {
+  let move = 0, ticket = 0, food = 0;
+  DAYS.forEach(d => { move += pick(d.spend.move) || 0; ticket += pick(d.spend.ticket) || 0; food += pick(d.spend.food) || 0; });
+  move += 3000 / 2; // 黑猫一箱，人均
+  return { flight: FLIGHT[RET], hotel: HOTEL_NIGHTS(), move: move * 2 * RATE, ticket: ticket * 2 * RATE, food: food * 2 * RATE };
+}
+function renderBudget() {
+  const t = totals();
+  const all = t.flight + t.hotel + t.move + t.ticket + t.food;
+  document.getElementById('grand').textContent = '约 ' + fmt(Math.round(all / 100) * 100);
+  const items = [['✈️ 机票', t.flight], ['🛏 酒店', t.hotel], ['🚃 交通', t.move], ['🎫 门票', t.ticket], ['🍜 吃饭', t.food]];
+  document.getElementById('budget').innerHTML = items.map(([k, v]) => `
+    <div class="rounded-2xl bg-[#FFF9F0] px-4 py-3">
+      <div class="text-[13px] text-[#6E645A]">${k}</div>
+      <div class="num text-[22px] font-semibold mt-0.5">${fmt(v)}</div>
+    </div>`).join('');
+}
+
+/* ---------------- 每日渲染 ---------------- */
+let cur = 0, map, layer;
+function renderPills() {
+  document.getElementById('day-pills').innerHTML = DAYS.map((d, i) => `
+    <button class="day ${i === cur ? 'on' : ''}" data-i="${i}">
+      <div class="num text-[18px] font-semibold leading-none">${d.d}</div>
+      <div class="sub text-[12px] text-[#A99D90] mt-1.5 whitespace-nowrap">${d.ico} ${d.tag || '周' + d.wd}</div>
+    </button>`).join('');
+}
+function slotHTML(s) {
+  return `<div class="tl-item ${s.key ? 'key' : ''}">
+    <div class="flex gap-4 items-baseline">
+      <div class="num text-[20px] font-semibold w-[64px] shrink-0">${s.t}</div>
+      <div class="min-w-0">
+        <div class="text-[17px] font-bold leading-snug">${s.w}</div>
+        ${s.n ? `<div class="text-[14px] text-[#6E645A] mt-1 leading-relaxed">${s.n}</div>` : ''}
+        ${s.mv ? `<div class="move">🚃 ${s.mv.x ? `<span>${s.mv.x}</span><span class="text-[#D6C8B6]">·</span>` : ''}<span class="font-semibold text-[#3B3530]">${yen(s.mv.y)}</span><span class="text-[#A99D90]">/人</span></div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function renderDay() {
+  const d = DAYS[cur];
+  const title = d.title || pick({ 12: d.title12, 13: d.title13 });
+  const slots = d.slots.concat(d.tail ? d.tail[RET] : []);
+  const sleep = pick(d.sleep);
+  document.getElementById('day-body').innerHTML = `
+    <div class="flex items-center gap-2 text-[14px] text-[#6E645A] font-medium">
+      <span class="num">${d.d}</span><span>周${d.wd}</span>${d.tag ? `<span>· ${d.tag}</span>` : ''}<span>· ${d.ico} ${d.city}</span>
+    </div>
+    <h3 class="cute text-[28px] leading-tight mt-2">${title}</h3>
+    ${d.tail ? `<div class="flex gap-2 mt-4">${['12','13'].map(r => `<button class="seg ${RET===r?'on':''}" data-ret="${r}">${r==='12'?'2/12 晚上回':'2/13 中午回'}</button>`).join('')}</div>` : ''}
+    <div class="tl mt-5">${slots.map(slotHTML).join('')}</div>
+    <div class="mt-4 pt-4 border-t-2 border-dashed border-[#F0E6D8] text-[15px]">🛏 今晚住：<b>${sleep}</b></div>`;
+  const sp = d.spend, mv = pick(sp.move) || 0, tk = pick(sp.ticket) || 0, fd = pick(sp.food) || 0, all = mv + tk + fd;
+  document.getElementById('day-spend').innerHTML = `
+    <div class="flex items-end justify-between">
+      <div class="cute text-xl">今天花多少</div>
+      <div class="text-right"><div class="num text-[26px] font-bold leading-none">${rmb(all * 2)}</div><div class="text-[12px] text-[#A99D90] mt-1">两人，不含酒店</div></div>
+    </div>
+    <div class="mt-4 space-y-2 text-[14px]">
+      ${[['🚃 交通', mv], ['🎫 门票', tk], ['🍜 吃饭', fd]].map(([k, v]) => `<div class="flex justify-between"><span class="text-[#6E645A]">${k}</span><span>${v ? `${v.toLocaleString('en-US')} 日元/人 · <b>${rmb(v * 2)}</b>` : '—'}</span></div>`).join('')}
+    </div>`;
+  drawMap(d);
+}
+function drawMap(d) {
+  if (!window.L) return;
+  if (!map) {
+    map = L.map('map', { scrollWheelZoom: false, zoomControl: true });
+    L.tileLayer('https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }).addTo(map);
+  }
+  if (layer) layer.remove();
+  layer = L.layerGroup().addTo(map);
+  const pts = d.pins.map(p => [p[0], p[1]]);
+  L.polyline(pts, { color: '#FF7A59', weight: 3, opacity: .7, dashArray: '6 6' }).addTo(layer);
+  d.pins.forEach((p, i) => {
+    const icon = L.divIcon({ className: '', html: `<div class="pin ${p[3] ? 'home' : ''}">${p[3] ? '🛏' : i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+    L.marker([p[0], p[1]], { icon }).addTo(layer).bindTooltip(p[2], { direction: 'top', offset: [0, -10], permanent: false });
+  });
+  map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 14 });
+}
+
+/* ---------------- 酒店渲染 ---------------- */
+function renderHotels() {
+  document.getElementById('hotel-blocks').innerHTML = HOTELS.map(h => {
+    const nights = h.key === 'kyoto' && RET === '13' ? 4 : h.nights;
+    return `<div class="space-y-4">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 class="cute text-2xl">${h.name}</h3>
+        <span class="text-[15px] text-[#6E645A]">${h.dates}${h.key === 'kyoto' && RET === '13' ? '（+2/12 一晚）' : ''} · ${nights} 晚</span>
+      </div>
+      <p class="text-[15px] text-[#6E645A]">${h.why}</p>
+      <div class="grid grid-cols-1 md:grid-cols-${h.picks.length} gap-5">
+        ${h.picks.map((p, i) => `
+        <article class="card p-5 flex flex-col ${i === 0 ? 'border-[#FF7A59]' : ''}" style="${i === 0 ? 'border-color:#FF7A59;box-shadow:0 6px 0 #FFD3C4' : ''}">
+          <div class="cute text-[20px] ${i === 0 ? 'text-[#FF7A59]' : ''}">${p.star}</div>
+          <div class="text-[17px] font-bold mt-1 leading-snug">${p.n}</div>
+          <div class="text-[13px] text-[#A99D90] mt-1">携程 ${p.s} 分 · ${p.r} 条点评</div>
+          <div class="mt-4 flex items-baseline gap-2">
+            <span class="num text-[32px] font-bold leading-none">${fmt(p.p)}</span><span class="text-[13px] text-[#A99D90]">/晚</span>
+          </div>
+          <div class="text-[14px] text-[#6E645A] mt-1">${nights} 晚 <b class="text-[#3B3530]">${fmt(p.p * nights)}</b> · ${p.meal}</div>
+          <div class="text-[14px] mt-3 space-y-1">
+            <div>🛏 ${p.room}</div>
+            <div class="text-[#2F8A63] font-medium">✓ ${p.cxl}</div>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-[#F0E6D8] text-[14px] leading-relaxed space-y-2 flex-1">
+            <div><span class="font-semibold">👍 住客说</span>　${p.good}</div>
+            <div class="text-[#6E645A]"><span class="font-semibold text-[#3B3530]">👎 吐槽</span>　${p.bad}</div>
+          </div>
+        </article>`).join('')}
+      </div>
+      <details class="group">
+        <summary class="cursor-pointer select-none text-[15px] font-semibold text-[#6E645A] flex items-center gap-2">
+          <span class="inline-block transition group-open:rotate-90">▸</span> 更多 ${h.more.length} 家（携程 4.5 分左右、可免费取消）
+        </summary>
+        <div class="card p-3 sm:p-4 mt-3 overflow-x-auto">
+          <table class="h">
+            <thead><tr><th>酒店</th><th>评分</th><th>点评</th><th>你的账号价/晚</th><th>挂牌价/晚</th><th></th></tr></thead>
+            <tbody>${h.more.slice().sort((a, b) => a[4] - b[4]).map(m => `
+              <tr><td class="font-medium">${m[0]}</td><td class="num">${m[1]}</td><td class="text-[#A99D90]">${m[2]}</td>
+              <td class="num font-semibold">${fmt(m[4])}</td><td class="num text-[#A99D90]">${m[3] !== m[4] ? fmt(m[3]) : '—'}</td><td class="text-[13px] text-[#6E645A]">${m[5]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <p class="text-[12px] text-[#A99D90] mt-3 px-1">列表页最低价，可能是最小房型或会员/机酒套餐价；订之前点进去确认床型和取消规则。</p>
+        </div>
+      </details>
+    </div>`;
+  }).join('');
+}
+
+function renderTodo() {
+  document.getElementById('todo').innerHTML = TODO.map(([w, t], i) => `
+    <label class="flex gap-3 items-start cursor-pointer">
+      <input type="checkbox" class="mt-1.5 w-4 h-4 accent-[#FF7A59]" data-k="todo${i}">
+      <span><span class="text-[12px] font-semibold text-[#FF7A59] mr-1.5">${w}</span>${t}</span>
+    </label>`).join('');
+  document.querySelectorAll('[data-k]').forEach(c => {
+    c.checked = localStorage.getItem('plan-' + c.dataset.k) === '1';
+    c.addEventListener('change', () => localStorage.setItem('plan-' + c.dataset.k, c.checked ? '1' : '0'));
+  });
+}
+
+function renderAll() { renderBudget(); renderPills(); renderDay(); renderHotels(); }
+document.addEventListener('click', e => {
+  const p = e.target.closest('.day'), r = e.target.closest('[data-ret]');
+  if (p) { cur = Number(p.dataset.i); renderPills(); renderDay(); }
+  if (r) {
+    RET = r.dataset.ret;
+    document.querySelectorAll('#ret-toggle [data-ret]').forEach(b => b.classList.toggle('on', b.dataset.ret === RET));
+    renderAll();
+  }
+});
+renderAll(); renderTodo();
+</script>
+</body>
+</html>
