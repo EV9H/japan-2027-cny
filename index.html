@@ -139,15 +139,24 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-semibold uppercase tracking-widest text-[#C84B31]">01 · 携程实时机票与总预算</span>
-          <h2 class="serif text-2xl sm:text-3xl font-bold mt-1">早到涉谷方案 vs 晚班高性价比方案对比</h2>
+          <h2 class="serif text-2xl sm:text-3xl font-bold mt-1">早到涉谷方案 vs 2/12 晚回开口票 vs 晚班高性价比方案对比</h2>
         </div>
         <div class="text-xs text-[#6B655B]">数据基准：携程官网 2026-12-09 实时查询含税价（单位：RMB）</div>
       </div>
 
       <div class="card p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap gap-2" id="flight-tabs">
-          <button onclick="selectFlight('early1310')" id="tab-early1310" class="pill-active px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
-            ⭐ 方案 A：早到涉谷逛街 + 13:10 关西回（最契合）
+          <button onclick="selectFlight('ho1338')" id="tab-ho1338" class="pill-active px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
+            ⭐ 方案 D：吉祥早去 + 2/12 晚关西回（最划算，仅剩2张）
+          </button>
+          <button onclick="selectFlight('mu523fm822')" id="tab-mu523fm822" class="pill-idle px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
+            方案 E：东航早去 + 2/12 晚关西回（余票足）
+          </button>
+          <button onclick="selectFlight('mu575fm822')" id="tab-mu575fm822" class="pill-idle px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
+            方案 F：晚班羽田进 + 2/12 晚关西回
+          </button>
+          <button onclick="selectFlight('early1310')" id="tab-early1310" class="pill-idle px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
+            方案 A：早到涉谷逛街 + 13:10 关西回
           </button>
           <button onclick="selectFlight('open1310')" id="tab-open1310" class="pill-idle px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer">
             方案 B：晚班羽田进 + 13:10 关西回（不请假）
@@ -341,6 +350,64 @@
 
   <script>
     const FLIGHTS = {
+      ho1338: {
+        badge: "⭐ 携程 12/9 新查 · 早去涉谷 + 2/12 晚回 · 吉祥 B787 宽体全服务 · ⚠️ 该档仅剩 2 张",
+        perPerson: "¥7,177 RMB",
+        totalTwo: "¥14,354 RMB",
+        outbound: "2/5 (五) 吉祥 HO1379 · 08:25 浦东T2 → 12:00 成田T2（波音787）",
+        inbound: "2/12 (五) 吉祥 HO1338 · 22:10 关西T1 → 23:40 浦东T2（波音787）",
+        pros: [
+          "2/5 中午 12:00 落地，14:30 即可抵涉谷素颜逛街；2/12 完整玩完京都再赴关西机场",
+          "省掉 2/12 一晚京都酒店（约 ¥949–1,172 RMB），净成本约 ¥13,200 RMB，比 2/5 晚班 + 2/13 午班东航（¥13,554）还省",
+          "2/13 周六整天在家休整（2/14 周日调休上班前缓冲）；行李寄存京都酒店或关西机场，22:10 起飞前注意 17:30 前后出发去机场（HARUKA 约 80 分钟）",
+          "⚠️ 同档仅剩 2 张，次低 ¥7,202/人亦剩 2 张——决定后尽快核价；开口票勿跨航司混搭（东航去+吉祥回要 ¥10,393–11,143/人）"
+        ],
+        budget: [
+          { label: "开口机票（2人·12/9实价）", val: "¥14,354 RMB" },
+          { label: "7晚携程实查酒店（免费取消）", val: "¥10,500 – ¥11,800 RMB" },
+          { label: "日本境内交通+宅急便（2人）", val: "约 42,940 日元 (约 ¥2,060 RMB)" },
+          { label: "餐饮+门票+杂费（7整天）", val: "¥6,500 – ¥8,500 RMB" }
+        ],
+        grandTotal: "约 ¥3.3万 – ¥3.7万 RMB（2人总计）"
+      },
+      mu523fm822: {
+        badge: "✅ 余票足 · 早去涉谷 + 2/12 晚回 · 东航/上航同系，含 2 件×23kg 行李",
+        perPerson: "¥7,640 RMB",
+        totalTwo: "¥15,280 RMB",
+        outbound: "2/5 (五) 东航 MU523 · 09:10 浦东T1 → 12:50 成田T2（直飞 2h40m）",
+        inbound: "2/12 (五) 上航 FM822 · 19:00 关西T1 → 20:25 浦东（晚 9 点前后到家）",
+        pros: [
+          "14:30 左右抵涉谷，下午仍有约 6 小时逛街；回程 19:00 起飞，2/12 白天仍可在京都/大阪玩半天",
+          "比吉祥方案贵约 ¥926 RMB（两人），但余票充足、不用抢",
+          "省掉 2/12 一晚京都酒店；2/13 周六整天休整"
+        ],
+        budget: [
+          { label: "开口机票（2人·12/9实价）", val: "¥15,280 RMB" },
+          { label: "7晚携程实查酒店（免费取消）", val: "¥10,500 – ¥11,800 RMB" },
+          { label: "日本境内交通+宅急便（2人）", val: "约 42,940 日元 (约 ¥2,060 RMB)" },
+          { label: "餐饮+门票+杂费（7整天）", val: "¥6,500 – ¥8,500 RMB" }
+        ],
+        grandTotal: "约 ¥3.4万 – ¥3.8万 RMB（2人总计）"
+      },
+      mu575fm822: {
+        badge: "💼 不请假 · 2/5 白天正常上班 + 2/12 傍晚回",
+        perPerson: "¥7,162 RMB",
+        totalTwo: "¥14,324 RMB",
+        outbound: "2/5 (五) 东航 MU575 · 17:25 浦东T1 → 20:50 羽田T3（直飞 2h25m）",
+        inbound: "2/12 (五) 上航 FM822 · 19:00 关西T1 → 20:25 浦东",
+        pros: [
+          "2/5 不用请假，羽田进新宿约 30 分钟；但第一天没有涉谷逛街时间（可放 2/6）",
+          "省掉 2/12 一晚京都酒店；2/13 周六休整",
+          "回程 19:00 起飞，建议 15:30 前后离开京都去关西机场"
+        ],
+        budget: [
+          { label: "开口机票（2人·12/9实价）", val: "¥14,324 RMB" },
+          { label: "7晚携程实查酒店（免费取消）", val: "¥10,500 – ¥11,800 RMB" },
+          { label: "日本境内交通+宅急便（2人）", val: "约 42,940 日元 (约 ¥2,060 RMB)" },
+          { label: "餐饮+门票+杂费（7整天）", val: "¥6,500 – ¥8,500 RMB" }
+        ],
+        grandTotal: "约 ¥3.3万 – ¥3.7万 RMB（2人总计）"
+      },
       early1310: {
         badge: "⭐ 最契合需求 · Day1 午后抵涉谷素颜逛街 + 省一次搬酒店",
         perPerson: "约 ¥7,270 RMB",
@@ -401,7 +468,7 @@
     };
 
     function selectFlight(key) {
-      ['early1310', 'open1310', 'open0920'].forEach(k => {
+      ['ho1338', 'mu523fm822', 'mu575fm822', 'early1310', 'open1310', 'open0920'].forEach(k => {
         document.getElementById('tab-' + k).className = (k === key ? 'pill-active' : 'pill-idle') + ' px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer';
       });
       const f = FLIGHTS[key];
@@ -767,7 +834,7 @@
       document.getElementById('check-progress').textContent = `${Object.values(saved).filter(Boolean).length} / ${CHECKLIST.length} 已完成`;
     }
 
-    selectFlight('early1310');
+    selectFlight('ho1338');
     selectCity('tokyo');
     renderDays('all');
     renderChecklist();
