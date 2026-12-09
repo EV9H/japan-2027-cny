@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 春节日本旅途工具箱 · 抢票日历 / 预算汇率 / 随身口袋卡</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #FAF8F5; --surface: #FFFFFF; --surface-soft: #F3EFE8;
+      --ink: #1C1B18; --muted: #6B655B; --border: #E6DFD3;
+      --fuji: #243B55; --vermilion: #C84B31; --matcha: #3F6251;
+    }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .pill-active { background: var(--fuji); color: #fff; border-color: var(--fuji); }
+    .pill-idle { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .pill-idle:hover { background: var(--surface-soft); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="m-0 p-0">
+
+  <!-- Unified Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/92 border-b border-[#E6DFD3]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#243B55] text-white text-xs font-bold serif shrink-0">冬</span>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base truncate">2027 春节日本 · 实用工具箱</div>
+          <div class="text-[11px] text-[#6B655B] hidden sm:block">Evan &amp; Alissa · 手机端随身可用</div>
+        </div>
+      </a>
+      <nav class="flex items-center gap-1.5 text-xs font-medium overflow-x-auto whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-[#6B655B] hover:bg-[#F3EFE8] transition">🏔️ 路线A·河口湖</a>
+        <a href="shizuoka.html" class="px-3 py-1.5 rounded-lg text-[#6B655B] hover:bg-[#F3EFE8] transition">🌸 路线B·热海静冈</a>
+        <a href="tools.html" class="px-3 py-1.5 rounded-lg bg-[#243B55] text-white">🧰 实用工具箱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Tool Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="showTool('calendar')" id="t-calendar" class="pill-active px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">📅 抢票与退改日历 (.ics)</button>
+      <button onclick="showTool('budget')" id="t-budget" class="pill-idle px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">💴 预算搭配 &amp; 日元速算</button>
+      <button onclick="showTool('pocket')" id="t-pocket" class="pill-idle px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer">📱 随身日文口袋卡 &amp; 应急</button>
+    </div>
+
+    <!-- TOOL 1: CALENDAR & ICS EXPORT -->
+    <section id="panel-calendar" class="fade-in space-y-5">
+      <div class="card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-[#243B55] to-[#345172] text-white border-0">
+        <div>
+          <h1 class="serif text-xl sm:text-2xl font-bold">📅 2027 春节日本 · 关键抢票与退改倒计时</h1>
+          <p class="text-xs text-white/80 mt-1">一键导出标准 <code>.ics</code> 日历文件，直接导入 iPhone / Mac 日历并自动设好提前 30 分钟闹钟。</p>
+        </div>
+        <button onclick="downloadICS()" class="px-4 py-2.5 rounded-xl bg-[#C84B31] hover:bg-[#b03f27] text-white text-xs sm:text-sm font-bold shadow cursor-pointer shrink-0 transition">
+          ⬇️ 一键导入 iPhone 日历 (.ics)
+        </button>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="divide-y divide-[#E6DFD3]" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: BUDGET BUILDER & JPY CONVERTER -->
+    <section id="panel-budget" class="hidden fade-in space-y-5">
+      <!-- Quick JPY <-> RMB Converter -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="serif text-lg sm:text-xl font-bold text-[#243B55]">🔄 旅途随身汇率速算器</h2>
+          <div class="flex items-center gap-2 text-xs text-[#6B655B]">
+            <span>当前汇率：100 日元 =</span>
+            <input type="number" id="fx-rate" value="4.80" step="0.05" oninput="syncFromJPY()" class="w-16 px-2 py-1 rounded-lg border border-[#E6DFD3] text-center font-bold text-[#1C1B18]" />
+            <span>RMB</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3]">
+            <label class="text-xs text-[#6B655B] font-semibold">日元 (JPY)</label>
+            <input type="number" id="in-jpy" value="10000" oninput="syncFromJPY()" class="w-full mt-1 text-2xl font-bold bg-transparent outline-none text-[#243B55]" />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button onclick="setJPY(1000)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-[#E6DFD3] cursor-pointer">¥1,000</button>
+              <button onclick="setJPY(3160)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-[#E6DFD3] cursor-pointer">黑猫 ¥3,160</button>
+              <button onclick="setJPY(5500)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-[#E6DFD3] cursor-pointer">免税线 ¥5,500</button>
+              <button onclick="setJPY(11110)" class="text-[11px] px-2 py-0.5 rounded bg-white border border-[#E6DFD3] cursor-pointer">光号 ¥11,110</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FFF4F1] border border-[#F5D0C5]">
+            <label class="text-xs text-[#C84B31] font-semibold">人民币 (RMB)</label>
+            <input type="number" id="in-rmb" value="480" oninput="syncFromRMB()" class="w-full mt-1 text-2xl font-bold bg-transparent outline-none text-[#C84B31]" />
+            <div class="text-[11px] text-[#6B655B] mt-2">💡 日本药妆/百货单日满 5,500 日元（约 ¥264 RMB）即可办理 10% 免税</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Trip Budget Calculator -->
+      <div class="card p-5 sm:p-6 space-y-5">
+        <h2 class="serif text-lg sm:text-xl font-bold text-[#243B55]">🧮 两人总预算实时搭配器（RMB）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">1. 机票方案（2人含税）</label>
+            <select id="b-flight" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="14540">早到涉谷 MU523 + 13:10 关西回（约 ¥14,540 RMB）</option>
+              <option value="13554">晚班羽田 MU575 + 13:10 关西回（¥13,554 RMB）</option>
+              <option value="12168">晚班羽田 MU575 + 09:20 关西回（¥12,168 RMB）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">2. 东京住宿（2/5–2/8 · 3晚）</label>
+            <select id="b-tokyo" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="4335">新宿灿路都广场大饭店（含早 ¥4,335 RMB）</option>
+              <option value="3666">新宿格拉斯丽酒店（¥3,666 RMB）</option>
+              <option value="4695">三井花园酒店银座普米尔（¥4,695 RMB）</option>
+              <option value="3651">东京银座雷姆普拉斯酒店（¥3,651 RMB）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">3. 富士山/温泉段（2/8–2/9 · 1晚）</label>
+            <select id="b-mid" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="3728">【路线A·河口湖】La Vista 一泊二食（¥3,728 RMB）</option>
+              <option value="2480">【路线A·河口湖】富士湖酒店 一泊二食（¥2,480 RMB）</option>
+              <option value="2671">【路线A·河口湖】云之上富士酒店 含早（¥2,671 RMB）</option>
+              <option value="3357">【路线B·热海】珍珠之星酒店 含早（¥3,357 RMB）</option>
+              <option value="1944">【路线B·热海】新赤尾酒店 一泊二食（¥1,944 RMB）</option>
+              <option value="1489">【路线B·热海】海滨Spa度假酒店 一泊二食（¥1,489 RMB）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">4. 京都住宿（2/9–2/13 · 4晚）</label>
+            <select id="b-kyoto" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="4688">四条河原町温泉 空庭Terrace（¥4,688 RMB）</option>
+              <option value="3796">三井花园酒店京都三条普米尔（¥3,796 RMB）</option>
+              <option value="2964">天然温泉 御宿野乃京都七条（¥2,964 RMB）</option>
+              <option value="2824">京都四条乌丸希尔顿花园（¥2,824 RMB）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">5. 境内交通+黑猫宅急便（2人）</label>
+            <select id="b-transit" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="2180">路线A·河口湖（巴士+光号+Haruka+宅急便 约 ¥2,180 RMB）</option>
+              <option value="2350">路线B·热海静冈（全线新干线+Haruka+宅急便 约 ¥2,350 RMB）</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label class="font-semibold text-[#243B55]">6. 餐饮+门票+杂费（2人7整天）</label>
+            <select id="b-food" onchange="calcBudget()" class="w-full p-2.5 rounded-xl border border-[#E6DFD3] bg-[#FAF8F5]">
+              <option value="7000">舒适慢游（约 ¥7,000 RMB / 人均500/天）</option>
+              <option value="9500">精致美食（含怀石/高端烤肉 约 ¥9,500 RMB）</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#243B55] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-white/75">当前搭配两人预估总花费（不含购物）</div>
+            <div class="text-2xl sm:text-3xl font-bold mt-0.5" id="b-total">¥36,471 RMB</div>
+          </div>
+          <div class="text-xs sm:text-sm text-white/85" id="b-per">人均约 ¥18,236 RMB</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: POCKET JAPANESE CARDS & RAINY DAY PLAN B -->
+    <section id="panel-pocket" class="hidden fade-in space-y-5">
+      <!-- Emergency Dial Bar -->
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <a href="tel:110" class="card p-4 hover:bg-[#FFF4F1] transition block">
+          <div class="text-xs text-[#6B655B]">日本报警</div>
+          <div class="text-xl font-bold text-[#1C1B18] mt-1">📞 110</div>
+        </a>
+        <a href="tel:119" class="card p-4 hover:bg-[#FFF4F1] transition block">
+          <div class="text-xs text-[#6B655B]">急救 / 消防</div>
+          <div class="text-xl font-bold text-[#1C1B18] mt-1">🚑 119</div>
+        </a>
+        <a href="tel:+861012308" class="card p-4 hover:bg-[#FFF4F1] transition block border-[#C84B31]/40">
+          <div class="text-xs text-[#C84B31]">中国外交部领保</div>
+          <div class="text-sm sm:text-base font-bold text-[#C84B31] mt-1.5">12308</div>
+        </a>
+      </div>
+
+      <!-- Show-to-staff Japanese Cards -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <h2 class="serif text-lg sm:text-xl font-bold text-[#243B55]">🗣️ 亮屏给日本店员/前台看（日文沟通卡）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2">
+            <div class="text-xs font-bold text-[#C84B31]">📦 1. 东京酒店前台寄黑猫宅急便去京都</div>
+            <div class="text-base font-bold leading-relaxed text-[#1C1B18]">
+              すみません、このスーツケースを京都のホテルへヤマト宅急便で送りたいです。2月9日にチェックイン予定です。元払いでお願いします。
+            </div>
+            <div class="text-xs text-[#6B655B]">（不好意思，我想用黑猫宅急便把行李箱寄到京都的酒店，2月9日入住，现在付运费。）</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2">
+            <div class="text-xs font-bold text-[#3F6251]">🚐 2. 到河口湖/热海站请酒店派免费接驳车</div>
+            <div class="text-base font-bold leading-relaxed text-[#1C1B18]">
+              こんにちは、本日予約している〇〇です。今、駅に着きました。無料送迎バスをお願いできますでしょうか？
+            </div>
+            <div class="text-xs text-[#6B655B]">（您好，我是今天入住的 XX，刚到车站，可以麻烦派免费接驳车来接吗？）</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2">
+            <div class="text-xs font-bold text-[#243B55]">🛍️ 3. 涉谷/药妆店办理免税 (Tax-Free)</div>
+            <div class="text-base font-bold leading-relaxed text-[#1C1B18]">
+              免税（めんぜい）の手続きをお願いできますか？パスポートはこちらです。
+            </div>
+            <div class="text-xs text-[#6B655B]">（请问可以办理免税吗？这是我的护照。）</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3] space-y-2">
+            <div class="text-xs font-bold text-[#243B55]">🍽️ 4. 餐厅确认预约 / 两位用餐</div>
+            <div class="text-base font-bold leading-relaxed text-[#1C1B18]">
+              こんばんは、2名で予約している〇〇です。／ 予約していませんが、2名入れますか？
+            </div>
+            <div class="text-xs text-[#6B655B]">（晚上好，我是预约了2位的 XX。/ 没有预约，请问2位有位置吗？）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rainy / Cloudy Fuji Plan B -->
+      <div class="card p-5 sm:p-6 space-y-3 border-l-4 border-l-[#3F6251]">
+        <h2 class="serif text-lg font-bold text-[#243B55]">☁️ 富士山多云/下雨时的实时兜底 Plan B</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#4A463F] leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3]">
+            <div class="font-bold text-[#243B55] mb-1">若走路线 A（河口湖）遇阴雨：</div>
+            把户外环湖改为：<strong>久保田一竹美术馆</strong>（建筑与和服染织极惊艳）→ <strong>河口湖音乐盒之森</strong> → 早点回温泉旅馆泡私汤+享怀石料理，把希望留给次日 06:30 清晨（2 月清晨转晴概率极高）。
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD3]">
+            <div class="font-bold text-[#3F6251] mb-1">若走路线 B（热海+静冈）遇阴雨：</div>
+            热海完全不怕雨：<strong>MOA 美术馆</strong>（全程室内+万花筒穹顶）+ 海景温泉；静冈遇雨则跳过日本平，直接在<strong>清水港河岸之市</strong>吃海鲜大餐，提前 1 班新干线去京都逛锦市场与茶室！
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showTool(key) {
+      ['calendar', 'budget', 'pocket'].forEach(k => {
+        document.getElementById('t-' + k).className = (k === key ? 'pill-active' : 'pill-idle') + ' px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer';
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== key);
+      });
+    }
+
+    const EVENTS = [
+      { date: "2026-12-09", dt: "20261209T200000", tag: "立即行动", cls: "bg-[#FDE8E4] text-[#C84B31]", title: "锁 2/8 河口湖（或热海）免费取消温泉房 + 东京/京都酒店", desc: "河口湖 2/8 多家顶奢已售罄，先锁 La Vista / 富士湖酒店（或热海温泉）兜底。" },
+      { date: "2027-01-01", dt: "20270101T130000", tag: "提前1月+7天", cls: "bg-[#E8EEF5] text-[#243B55]", title: "（可选）JR 富士回游 2/8 事前预约申请", desc: "14:00 JST (北京时间 13:00) 在 eki-net.com 提交事前申请。" },
+      { date: "2027-01-08", dt: "20270108T090000", tag: "⭐ 抢票闹钟", cls: "bg-[#FEF3C7] text-[#B45309]", title: "抢订 2/8 新宿 Busta → 河口湖高速巴士", desc: "10:00 JST (北京时间 09:00) 在 highwaybus.com 开抢（2,000日元/约¥96 RMB）。" },
+      { date: "2027-01-09", dt: "20270109T090000", tag: "⭐ 抢票闹钟", cls: "bg-[#FEF3C7] text-[#B45309]", title: "抢订 2/9 河口湖→三岛 Liner & 新干线 Hikari 709 右侧E座", desc: "10:00 JST (北京时间 09:00) 在 fujiyamaconnect.jp 与 smart-ex.jp 同步抢座。" },
+      { date: "2027-01-14", dt: "20270114T100000", tag: "免费划座", cls: "bg-[#E9F3EE] text-[#3F6251]", title: "2/13 京都→关西机场 HARUKA 在线划座", desc: "乘车前 30 天起在 WEST QR 网站绑定 Klook 兑换券并免费选指定席。" },
+      { date: "2027-01-29", dt: "20270129T100000", tag: "退改检查", cls: "bg-[#FDE8E4] text-[#C84B31]", title: "最终核对酒店免费取消截止日 & 购买旅行险", desc: "La Vista 等酒店 01-31 前可免费退；确认天气趋势、外交部提醒与保险条款。" },
+      { date: "2027-02-01", dt: "20270201T100000", tag: "行前准备", cls: "bg-[#E9F3EE] text-[#3F6251]", title: "填报 Visit Japan Web + 中国领事登记 + 充值 Suica", desc: "下载 Safety tips 地震预警 App，确认流量卡/漫游。" }
+    ];
+
+    document.getElementById('timeline-list').innerHTML = EVENTS.map(e => `
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF8F5]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-mono font-bold text-xs sm:text-sm text-[#243B55]">${e.date}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${e.cls}">${e.tag}</span>
+          </div>
+          <div class="font-bold text-sm sm:text-base">${e.title}</div>
+          <div class="text-xs text-[#6B655B]">${e.desc}</div>
+        </div>
+      </div>
+    `).join('');
+
+    function downloadICS() {
+      const lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EvanAlissa//Japan2027CNY//CN", "CALSCALE:GREGORIAN"
+      ];
+      EVENTS.forEach((e, i) => {
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:jp2027-${i}@ev9h.github.io`,
+          `DTSTART;TZID=Asia/Shanghai:${e.dt}`,
+          `SUMMARY:${e.title}`,
+          `DESCRIPTION:${e.desc}`,
+          "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", `DESCRIPTION:${e.title}`, "END:VALARM",
+          "END:VEVENT"
+        );
+      });
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Japan_2027_CNY_Booking_Alerts.ics";
+      a.click();
+    }
+
+    function syncFromJPY() {
+      const rate = parseFloat(document.getElementById('fx-rate').value) || 4.8;
+      const jpy = parseFloat(document.getElementById('in-jpy').value) || 0;
+      document.getElementById('in-rmb').value = (jpy * rate / 100).toFixed(1);
+    }
+    function syncFromRMB() {
+      const rate = parseFloat(document.getElementById('fx-rate').value) || 4.8;
+      const rmb = parseFloat(document.getElementById('in-rmb').value) || 0;
+      document.getElementById('in-jpy').value = Math.round(rmb * 100 / rate);
+    }
+    function setJPY(v) { document.getElementById('in-jpy').value = v; syncFromJPY(); }
+
+    function calcBudget() {
+      const ids = ['b-flight', 'b-tokyo', 'b-mid', 'b-kyoto', 'b-transit', 'b-food'];
+      const total = ids.reduce((s, id) => s + Number(document.getElementById(id).value), 0);
+      document.getElementById('b-total').textContent = `¥${total.toLocaleString()} RMB`;
+      document.getElementById('b-per').textContent = `人均约 ¥${Math.round(total / 2).toLocaleString()} RMB`;
+    }
+    calcBudget();
+  </script>
+</body>
+</html>
