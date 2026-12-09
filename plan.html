@@ -30,6 +30,7 @@
     .tl-item.key::before { border-color:var(--coral); background:var(--coral); }
     .move { display:inline-flex; flex-wrap:wrap; gap:4px 8px; align-items:center; margin-top:6px; padding:6px 12px; border-radius:12px; background:#F7F1E8; font-size:13px; color:var(--ink2); }
     .warn { background:#FFF1EC; border-radius:18px; }
+    #map .leaflet-tile-pane { filter:saturate(.6) brightness(1.04); }
     #map { height:340px; border-radius:20px; border:2px solid var(--line); z-index:0; }
     .pin { background:var(--ink); color:#fff; border-radius:99px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font:600 12px Fredoka, sans-serif; border:2px solid #fff; box-shadow:0 2px 4px rgba(0,0,0,.25); }
     .pin.home { background:var(--coral); }
@@ -413,7 +414,7 @@ function drawMap(d) {
   if (!window.L) return;
   if (!map) {
     map = L.map('map', { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', { subdomains: '1234', attribution: '&copy; 高德地图', maxZoom: 18 }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(map);
   }
   if (layer) layer.remove();
   layer = L.layerGroup().addTo(map);
