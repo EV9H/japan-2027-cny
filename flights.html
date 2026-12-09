@@ -73,22 +73,19 @@
       <p class="text-[15px] text-[#7A6F64]">东京进、大阪回 · 2/5 除夕出发 · 每人含税价（携程 12/9 查的，还没订）</p>
     </section>
 
-    <section class="flex flex-col lg:flex-row lg:items-end gap-5 lg:justify-between">
-      <div class="flex flex-wrap gap-2">
-        <button class="pill on" data-day="all">全部 ✨</button>
-        <button class="pill" data-day="12">2/12 回 · 回家歇一天 🏠</button>
-        <button class="pill" data-day="13">2/13 回 · 多玩一天 🎌</button>
-        <span class="w-0.5 h-8 bg-[#F0E6D8] mx-1 self-center hidden sm:block"></span>
-        <button class="pill on" data-sort="rec">推荐 💛</button>
-        <button class="pill" data-sort="price">最便宜 💰</button>
-      </div>
-      <div class="note px-4 py-3 text-[13px] leading-relaxed max-w-md">
-        📝 <b>东航 = 上航</b>，同一家（上航是东航的子公司），可以随便配。<br/>
-        东航 ✕ 吉祥 是两家，要拆两张单程买，每人贵 ¥2–4k，就不列啦。
-      </div>
-    </section>
+    <section id="cards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></section>
 
-    <section id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+    <section>
+      <details class="group">
+        <summary class="cute text-lg cursor-pointer select-none text-[#7A6F64] list-none flex items-center gap-2">
+          <span class="inline-block transition group-open:rotate-90">▸</span> 其他候选（都不如上面，折起来了）
+        </summary>
+        <div id="more" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"></div>
+        <div class="note px-4 py-3 text-[13px] leading-relaxed max-w-md mt-6">
+          📝 东航和上航是一家，可以配；东航配吉祥要拆两张单程，每人贵 ¥2–4k，没列。
+        </div>
+      </details>
+    </section>
 
     <footer class="text-center text-[13px] text-[#9A8F83] pt-6 pb-10">
       价格会变，订之前再点「去携程看看」核一下 · 付款我们自己来 🫶
@@ -113,27 +110,19 @@ const BK = {
   '13-226':  { day:13, fam:'MU', air:'东航', no:'MU226',  dep:'13:10', arr:'15:10', vibe:'🧳 上午就走' },
   '13-730':  { day:13, fam:'MU', air:'东航', no:'MU730',  dep:'09:20', arr:'10:55', vibe:'😴 前晚住机场' }
 };
-// [去程, 回程, 每人含税价, 推荐顺序, 贴纸]
-const COMBOS = [
-  ['HO',  '12-1338', 7177, 1,  '⭐ 首选'],
-  ['MUe', '12-822',  7640, 2,  '👍 余票足'],
-  ['HO',  '13-1338', 6799, 3,  ''],
-  ['MUl', '12-822',  7162, 4,  ''],
-  ['MUe', '13-822',  8233, 5,  ''],
-  ['MUl', '13-822',  7755, 6,  ''],
-  ['HO',  '12-1506', 6799, 7,  ''],
-  ['HO',  '13-1506', 7177, 8,  ''],
-  ['MUe', '12-226',  7066, 9,  ''],
-  ['MUe', '13-226',  7066, 10, ''],
-  ['MUl', '12-226',  6588, 11, ''],
-  ['MUl', '13-226',  6588, 12, ''],
-  ['MUe', '12-730',  6397, 13, ''],
-  ['MUe', '13-730',  6397, 14, ''],
-  ['MUl', '12-730',  5919, 15, '💰 最便宜'],
-  ['MUl', '13-730',  5919, 16, '💰 最便宜']
+// [去程, 回程, 每人含税价, 贴纸 / 为啥没选]
+const PICKS = [
+  ['HO',  '12-1338', 7177, '⭐ 首选'],
+  ['MUe', '12-822',  7640, '🛟 吉祥卖完就订这个'],
+  ['HO',  '13-1338', 6799, '🎌 想多玩一天']
+];
+const MORE = [
+  ['HO',  '12-1506', 6799, '便宜 ¥378，但最后一天上午就得走'],
+  ['MUl', '12-822',  7162, '和首选差不多价，但晚上才到东京'],
+  ['MUe', '12-730',  6397, '便宜 ¥780，但前一晚要住机场'],
+  ['MUl', '12-730',  5919, '最便宜，但晚上到、早上走，两头亏']
 ];
 const fmt = n => '¥' + n.toLocaleString('en-US');
-let fDay = 'all', fSort = 'rec';
 
 const leg = (label, f, from, to) => `
   <div class="flex items-center justify-between gap-3">
@@ -145,11 +134,11 @@ const leg = (label, f, from, to) => `
     <span class="air air-${f.fam}"><i></i>${f.air} ${f.no}</span>
   </div>`;
 
-function card([gk, bk, p, rank, tag]) {
-  const g = GO[gk], b = BK[bk], fav = rank === 1;
+function card([gk, bk, p, tag], i, why) {
+  const g = GO[gk], b = BK[bk], fav = !why && i === 0;
   const url = `https://flights.ctrip.com/online/list/multi-sha-tyo-kix0-sha?depdate=2027-02-05_2027-02-${b.day}&cabin=y_s&adult=2&child=0&infant=0`;
   const st = [];
-  if (tag) st.push(`<span class="sticker ${fav ? 'st-fav' : tag.includes('余票') ? 'st-ok' : 'st-plain'}">${tag}</span>`);
+  st.push(why ? `<span class="sticker st-plain">🤔 ${tag}</span>` : `<span class="sticker ${fav ? 'st-fav' : 'st-ok'}">${tag}</span>`);
   st.push(`<span class="sticker st-day">${b.day === 12 ? '🏠 2/12 回' : '🎌 2/13 回'}</span>`);
   if (g.tight || b.tight) st.push(`<span class="sticker st-hot">🔥 只剩 2–3 张</span>`);
   return `<article class="pass ${fav ? 'fav' : ''}">
@@ -169,17 +158,8 @@ function card([gk, bk, p, rank, tag]) {
     </div>
   </article>`;
 }
-function render() {
-  const list = COMBOS.filter(c => fDay === 'all' || BK[c[1]].day === Number(fDay))
-    .sort((a, b) => fSort === 'price' ? a[2] - b[2] || a[3] - b[3] : a[3] - b[3]);
-  document.getElementById('cards').innerHTML = list.map(card).join('');
-}
-document.addEventListener('click', e => {
-  const d = e.target.closest('[data-day]'), s = e.target.closest('[data-sort]');
-  if (d) { fDay = d.dataset.day; document.querySelectorAll('[data-day]').forEach(x => x.classList.toggle('on', x === d)); render(); }
-  if (s) { fSort = s.dataset.sort; document.querySelectorAll('[data-sort]').forEach(x => x.classList.toggle('on', x === s)); render(); }
-});
-render();
+document.getElementById('cards').innerHTML = PICKS.map((c, i) => card(c, i, false)).join('');
+document.getElementById('more').innerHTML = MORE.map((c, i) => card(c, i, true)).join('');
 </script>
 </body>
 </html>
