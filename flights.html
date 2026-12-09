@@ -110,7 +110,7 @@
     <section class="space-y-4">
       <div class="flex items-center gap-3"><span class="step">2</span>
         <div><h2 class="serif text-xl sm:text-2xl font-bold">去程 · 2/5（周五）浦东 → 东京</h2>
-        <div class="text-xs sm:text-sm text-[#6B655B]">2/5 是工作日：坐早班要请 1 天假，但下午就能逛涉谷</div></div></div>
+        <div class="text-xs sm:text-sm text-[#6B655B]">2/5 是除夕，已经放假（春节 2/5–2/13 共 9 天，不用请假）。坐早班下午就能逛涉谷</div></div></div>
       <div id="go" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
     </section>
 
@@ -156,9 +156,9 @@
 <script>
 const HOTEL_NIGHT = 1050; // 一晚京都酒店（¥949–1,172 取中），两人一间
 const GO = [
-  { id:'HO',  fam:'HO', air:'吉祥航空', no:'HO1379', dep:'08:25', arr:'12:00', ap:'浦东T2 → 成田T2', early:true,  tag:'早班 · 要请假', chips:[['剩 3 张','r']], note:'波音787 宽体机，约 14:30 到涉谷' },
-  { id:'MUe', fam:'MU', air:'东方航空', no:'MU523',  dep:'09:10', arr:'12:50', ap:'浦东T1 → 成田T2', early:true,  tag:'早班 · 要请假', chips:[['余票足','g']], note:'空客350 宽体机，约 15:00 到涉谷' },
-  { id:'MUl', fam:'MU', air:'东方航空', no:'MU575',  dep:'17:25', arr:'20:50', ap:'浦东T1 → 羽田T3', early:false, tag:'晚班 · 不请假', chips:[['余票足','g']], note:'下班后飞，到酒店约 22:00，第一天不逛街' }
+  { id:'HO',  fam:'HO', air:'吉祥航空', no:'HO1379', dep:'08:25', arr:'12:00', ap:'浦东T2 → 成田T2', early:true,  tag:'早班 · 中午到', chips:[['剩 3 张','r']], note:'波音787 宽体机，约 14:30 到涉谷' },
+  { id:'MUe', fam:'MU', air:'东方航空', no:'MU523',  dep:'09:10', arr:'12:50', ap:'浦东T1 → 成田T2', early:true,  tag:'早班 · 中午到', chips:[['余票足','g']], note:'空客350 宽体机，约 15:00 到涉谷' },
+  { id:'MUl', fam:'MU', air:'东方航空', no:'MU575',  dep:'17:25', arr:'20:50', ap:'浦东T1 → 羽田T3', early:false, tag:'晚班 · 晚上到', chips:[['余票足','g']], note:'除夕白天在家，晚上到酒店约 22:00，第一天不逛街' }
 ];
 // 回程：p = 搭配各去程后的每人含税价（携程多程页 12/9 实查）
 const RET = {
@@ -199,7 +199,7 @@ function strip(day, early, dark) {
   let h = `<div class="strip ${dark ? 'dark' : ''}">`;
   for (let d = 5; d <= 14; d++) {
     let cls, lab;
-    if (d === 5) { cls = 'd-fly'; lab = early ? '请假飞' : '下班飞'; }
+    if (d === 5) { cls = 'd-fly'; lab = '出发'; }
     else if (d < day) { cls = 'd-jp'; lab = '日本'; }
     else if (d === day) { cls = 'd-fly'; lab = '回国'; }
     else if (d === 14) { cls = 'd-work'; lab = '上班'; }
